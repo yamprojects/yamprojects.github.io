@@ -990,6 +990,7 @@ def render_page(data, lang, base, today):
         footer=prose(footer, lang),
         privacy=privacy,
         ads_head=ads_head,
+        csp=csp_meta(data["owner"], client),
         ad_end=ad_end,
         video=video,
         donate_hero=donate_button(data["owner"], lang, "hero"),
@@ -1120,6 +1121,32 @@ def render_manifest(owner):
                                              encoding="utf-8")
 
 
+INLINE_JS = "document.documentElement.classList.add('js')"
+
+
+def csp_meta(owner, client=""):
+    """A Content-Security-Policy <meta> (GitHub Pages can't send headers).
+
+    Scripts: our own files plus the one inline line in templates/index.html, by hash. If that line
+    changes, INLINE_JS has to change with it, or the page loses its 'js' class. connect-src lists
+    the latest.json hosts the version check reads. AdSense pulls scripts and frames from many
+    Google hosts, so the policy is left out while ads are on.
+    """
+    if client:
+        return ""
+    import base64, hashlib
+    digest = base64.b64encode(hashlib.sha256(INLINE_JS.encode()).digest()).decode()
+    script = f"'self' 'sha256-{digest}'"
+    connect = "'self' https://hinachti.github.io https://steam-switcher.gitlab.io"
+    if (owner.get("analytics") or {}).get("goatcounter", "").strip():
+        script += " https://gc.zgo.at"
+        connect += " https://*.goatcounter.com"
+    policy = (f"default-src 'none'; script-src {script}; style-src 'self' 'unsafe-inline'; "
+              "img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; "
+              f"connect-src {connect}; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
+    return f'\n  <meta http-equiv="Content-Security-Policy" content="{policy}">'
+
+
 def render_not_found(data):
     """One 404 page for both languages (GitHub Pages serves it at any missing URL)."""
     he, en = data["ui"]["he"], data["ui"]["en"]
@@ -1132,6 +1159,7 @@ def render_not_found(data):
         he_title=esc(he["404_title"]), he_body=esc(he["404_body"]), he_home=esc(he["404_home"]),
         en_title=esc(en["404_title"]), en_body=esc(en["404_body"]), en_home=esc(en["404_home"]),
         fwd=arrow("fwd"),
+        csp=csp_meta(owner, (owner.get("ads") or {}).get("client", "").strip()),
     )
     (PUBLIC / "404.html").write_text(page, encoding="utf-8")
 
