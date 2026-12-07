@@ -187,8 +187,8 @@
         "גופן עברי שמתאים לסגנון של המשחק",
         "כלים משלי לפתיחה ולבנייה מחדש של קבצי המשחק, ומתקין שבונה את העברית מהעותק של השחקן בלי להפיץ קבצי משחק"
       ],
-      "image": "naruto-hero.jpg",
-      "alt": "נארוטו מחזיק ראסנגן במשחק NARUTO: Ultimate Ninja STORM",
+      "image": "playivrit-logo.png",
+      "alt": "הלוגו של שחקו בעברית: בועת דיבור כתומה עם כפתור הפעלה, והכיתוב «שחקו בעברית, תרגומי משחקים לעברית»",
       "flag": "il",
       "schema": { "type": "WebSite", "inLanguage": "he" },
       "icon": "playivrit-icon.svg",
@@ -207,7 +207,7 @@
           "A Hebrew font that matches the game's style",
           "My own tools for unpacking and rebuilding the game's files, and an installer that builds the Hebrew from the player's own copy without distributing game files"
         ],
-        "alt": "Naruto holding a Rasengan in NARUTO: Ultimate Ninja STORM",
+        "alt": "The Playivrit logo: an orange speech bubble with a play button, and the site's Hebrew name and tagline, “Play in Hebrew, Hebrew game translations”",
         "links": [
           { "label": "Playivrit site (Hebrew)", "url": "https://playivrit.pages.dev/", "hreflang": "he" }
         ]
