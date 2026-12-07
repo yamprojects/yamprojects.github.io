@@ -3,7 +3,7 @@
     "name": "ים",
     "eyebrow": "תיק עבודות",
     "title": "הפרויקטים של ים",
-    "lead": "אפליקציה לאנדרואיד, תוכנה לווינדוס, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט יש אתר משלו.",
+    "lead": "אפליקציה לאנדרואיד, שתי תוכנות לווינדוס, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט יש אתר משלו.",
     "site_url": "https://yamprojects.github.io/",
     "donate": { "url": "https://ko-fi.com/yamt2000", "label": "תמיכה בפרויקטים", "en": { "label": "Support my projects" } },
     "ads": { "client": "", "slots": { "between": "", "footer": "" } },
@@ -39,7 +39,7 @@
       },
       "eyebrow": "My work",
       "title": "Yam's Projects",
-      "lead": "An Android app, a Windows app, a website for chatting with a 3D character and Hebrew game translations. Each project has a website of its own."
+      "lead": "An Android app, two Windows apps, a website for chatting with a 3D character and Hebrew game translations. Each project has a website of its own."
     }
   },
 
@@ -83,7 +83,7 @@
       "kicker": "אפליקציה לאנדרואיד",
       "category": "apps",
       "status": "released",
-      "version": "1.8.7",
+      "version": "2.0.2",
       "version_source": { "url": "https://hinachti.github.io/latest.json", "key": "versionName" },
       "schema": { "type": "SoftwareApplication", "operatingSystem": "Android", "category": "LifestyleApplication" },
       "summary": "אפליקציית אנדרואיד שעוזרת להקפיד על הנחת תפילין כל בוקר: הטלפון נפתח ברגע שמדווחים שהתפילין הונחו.",
@@ -131,7 +131,7 @@
       "kicker": "תוכנה לווינדוס",
       "category": "apps",
       "status": "released",
-      "version": "1.0.7",
+      "version": "1.1.0",
       "version_source": { "url": "https://steam-switcher.gitlab.io/latest.json", "key": "version" },
       "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "UtilitiesApplication" },
       "summary": "תוכנה קטנה ומהירה לווינדוס שמחליפה בין חשבונות Steam בלחיצה כפולה, בלי להקליד סיסמאות שוב.",
@@ -215,6 +215,51 @@
     },
 
     {
+      "slug": "bastion",
+      "name": "Bastion",
+      "kicker": "מאמת Steam לווינדוס",
+      "category": "apps",
+      "status": "testing",
+      "version": "0.1.0",
+      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "SecurityApplication" },
+      "summary": "מאמת Steam Guard לווינדוס שבודק כל התחברות, טרייד ושינוי בחשבון לפני שאפשר לאשר אותם, וחוסם את מה שנראה כמו הונאה.",
+      "highlights": [
+        "חוסם QR מזויף, התחברות מאתר מתחזה, טריידים שגונבים פריטים ושינויים בחשבון",
+        "הסודות נשמרים במחשב בכספת מוצפנת (AES-256-GCM), וסיסמת מאסטר היא לבחירתכם",
+        "מייבא בבת אחת את כל תיקיית maFiles של SDA, או מחבר מאמת חדש לחשבון",
+        "בקשה חסומה עדיין אפשר לאשר, אבל רק אחרי המתנה של 30 שניות והקלדת משפט"
+      ],
+      "icon": "bastion-icon.svg",
+      "device": {
+        "type": "window",
+        "screens": ["bastion.png", "bastion-list.png"],
+        "alt": "Bastion בעברית: קוד Steam Guard מוסתר, ומתחתיו בקשה ליצירת מפתח Web API וטרייד חשוד, שניהם חסומים"
+      },
+      "accent": "#3e7fd1",
+      "accent2": "#5ba8ff",
+      "links": [
+        { "label": "לאתר ולהורדה", "url": "https://steam-switcher.gitlab.io/he/authenticator/" }
+      ],
+      "en": {
+        "kicker": "Steam authenticator for Windows",
+        "summary": "A Steam Guard authenticator for Windows that checks every sign-in, trade and account change before you can approve it, and blocks what looks like a scam.",
+        "highlights": [
+          "Blocks fake QR codes, sign-ins from fake sites, item-theft trades and account changes",
+          "The secrets stay on the PC in an encrypted vault (AES-256-GCM), and a master password is up to you",
+          "Imports a whole SDA maFiles folder at once, or links a new authenticator to an account",
+          "A blocked request can still be approved, but only after a 30-second wait and typing a sentence"
+        ],
+        "device": {
+          "screens": ["bastion-en.png", "bastion-list-en.png"],
+          "alt": "Bastion: a hidden Steam Guard code, and below it a Web API key request and a suspicious trade, both blocked"
+        },
+        "links": [
+          { "label": "Website & download", "url": "https://steam-switcher.gitlab.io/authenticator/" }
+        ]
+      }
+    },
+
+    {
       "slug": "emberia",
       "name": "Emberia",
       "subtitle": "אמבריה",
@@ -263,7 +308,7 @@
       "categories_nav": "קטגוריות",
       "lang_switch": "English",
       "lang_short": "EN",
-      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Emberia ותרגומי משחקים לעברית",
+      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia ותרגומי משחקים לעברית",
       "cta": "לפרויקטים",
       "stat_projects": "פרויקטים",
       "stat_released": "שוחררו לציבור",
@@ -293,7 +338,7 @@
       "categories_nav": "Categories",
       "lang_switch": "עברית",
       "lang_short": "עב",
-      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Emberia and Hebrew game translations",
+      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia and Hebrew game translations",
       "cta": "See the projects",
       "stat_projects": "Projects",
       "stat_released": "Released",
