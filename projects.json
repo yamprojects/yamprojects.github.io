@@ -3,7 +3,7 @@
     "name": "ים",
     "eyebrow": "תיק עבודות",
     "title": "הפרויקטים של ים",
-    "lead": "אפליקציה לאנדרואיד, שתי תוכנות לווינדוס, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט יש אתר משלו.",
+    "lead": "אפליקציה לאנדרואיד, שתי תוכנות לווינדוס, שרת משחק, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט אתר משלו.",
     "site_url": "https://yamprojects.github.io/",
     "donate": { "url": "https://ko-fi.com/yamt2000", "label": "תמיכה בפרויקטים", "en": { "label": "Support my projects" } },
     "ads": { "client": "", "slots": { "between": "", "footer": "" } },
@@ -11,10 +11,10 @@
     "analytics": { "goatcounter": "" },
     "about": {
       "title": "קצת עליי",
-      "body": "אני ים, בן 26 מישראל, סטודנט שנה ב' לשיווק טכנולוגי. מאז שה-AI יצא לעולם אני בונה איתו פרויקטים מורכבים, מהרעיון ועד מוצר שאנשים משתמשים בו: אפליקציות לאנדרואיד ולווינדוס, אתרים ותרגומים מלאים של משחקי מחשב לעברית. את הקוד אני בונה יחד עם AI (Vibe Coding), ומהלימודים אני מביא את החשיבה השיווקית: לכל פרויקט יש קהל, מטרה ואתר משלו. אני ממשיך ללמוד ולהתפתח, וכל פרויקט חדש מציב רף גבוה יותר.",
+      "body": "אני ים, בן 26 מישראל, סטודנט שנה ב' לשיווק טכנולוגי. מאז שה-AI יצא לעולם אני בונה איתו פרויקטים מורכבים, מהרעיון ועד מוצר שאנשים משתמשים בו: אפליקציות לאנדרואיד ולווינדוס, שרת משחק, אתרים ותרגומים מלאים של משחקי מחשב לעברית. את הקוד אני בונה יחד עם AI (Vibe Coding), ומהלימודים אני מביא את החשיבה השיווקית: לכל פרויקט יש קהל, מטרה ואתר משלו. אני ממשיך ללמוד ולהתפתח, וכל פרויקט חדש מציב רף גבוה יותר.",
       "points_title": "מה מייחד את הפרויקטים",
       "points": [
-        { "icon": "hebrew", "title": "עברית קודם כול", "text": "הכול בנוי מימין לשמאל, בעברית ובאנגלית, ומשחקים מקבלים תרגום מלא בתוך המשחק עצמו." },
+        { "icon": "hebrew", "title": "עברית קודם כול", "text": "הכול בנוי מימין לשמאל, בעברית ובאנגלית, ומשחקים שאני מתרגם מקבלים תרגום מלא בתוך המשחק עצמו." },
         { "icon": "privacy", "title": "פרטיות", "text": "הנחתי עובדת בלי אינטרנט ולא שולחת מידע, ו-Steam Switcher לא שומרת סיסמאות." },
         { "icon": "product", "title": "מוצר שלם", "text": "לכל פרויקט אתר משלו, הורדה ועדכונים, לא רק קוד." },
         { "icon": "ai", "title": "AI ושיווק ביחד", "text": "בנייה מהירה עם AI, ותכנון שמתחיל מהשאלה למי המוצר ולמה." }
@@ -26,10 +26,10 @@
       "name": "Yam",
       "about": {
         "title": "About me",
-        "body": "I'm Yam, 26, from Israel, a second-year technology marketing student. Since AI arrived, I've been using it to build complex projects from idea to a product people actually use: Android and Windows apps, websites, and full Hebrew translations of PC games. I build the code together with AI (vibe coding), and from my studies I bring the marketing mindset: every project has an audience, a goal and a website of its own. I keep learning and growing, and every new project raises the bar.",
+        "body": "I'm Yam, 26, from Israel, a second-year technology marketing student. Since AI arrived, I've been using it to build complex projects from idea to a product people actually use: Android and Windows apps, a game server, websites, and full Hebrew translations of PC games. I build the code together with AI (vibe coding), and from my studies I bring the marketing mindset: every project has an audience, a goal and a website of its own. I keep learning and growing, and every new project raises the bar.",
         "points_title": "What makes the projects different",
         "points": [
-          { "icon": "hebrew", "title": "Hebrew first", "text": "Everything is built right-to-left, in Hebrew and English, and games get a full translation inside the game itself." },
+          { "icon": "hebrew", "title": "Hebrew first", "text": "Everything is built right-to-left, in Hebrew and English, and the games I translate get a full translation inside the game itself." },
           { "icon": "privacy", "title": "Privacy", "text": "Hinachti works offline and sends no data, and Steam Switcher never stores passwords." },
           { "icon": "product", "title": "A complete product", "text": "Every project has its own website, downloads and updates, not just code." },
           { "icon": "ai", "title": "AI and marketing together", "text": "Fast building with AI, and planning that starts from who the product is for and why." }
@@ -39,13 +39,13 @@
       },
       "eyebrow": "My work",
       "title": "Yam's Projects",
-      "lead": "An Android app, two Windows apps, a website for chatting with a 3D character and Hebrew game translations. Each project has a website of its own."
+      "lead": "An Android app, two Windows apps, a game server, a 3D character chat website and Hebrew game translations. Each project has its own website."
     }
   },
 
   "categories": [
-    { "id": "games", "label": "משחקים", "blurb": "משחקי יריות, טיפוס ו-RPG, רובם רצים ישר בדפדפן.",
-      "en": { "label": "Games", "blurb": "Shooters, climbers and RPGs, most of them running right in the browser." } },
+    { "id": "games", "label": "משחקים", "blurb": "משחקים שאפשר להוריד ולשחק בהם אונליין.",
+      "en": { "label": "Games", "blurb": "Games you can download and play online." } },
     { "id": "apps", "label": "אפליקציות", "blurb": "כל אחת להורדה מהאתר שלה.",
       "en": { "label": "Apps", "blurb": "Each one can be downloaded from its own website." } },
     { "id": "web", "label": "אתרים", "blurb": "פרויקטים שרצים ישר בדפדפן.",
@@ -297,6 +297,50 @@
           { "label": "Emberia website (Hebrew)", "url": "https://emberia.pages.dev/", "hreflang": "he" }
         ]
       }
+    },
+
+    {
+      "slug": "fusion-il",
+      "name": "Fusion IL",
+      "subtitle": "FusionFall בישראל",
+      "kicker": "שרת משחק אונליין",
+      "category": "games",
+      "status": "released",
+      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "GameApplication" },
+      "summary": "שרת קהילתי ישראלי ל-FusionFall, משחק הרשת של Cartoon Network שנסגר ב-2013. נרשמים באתר, מורידים את הלאנצ'ר ונכנסים לשחק.",
+      "highlights": [
+        "אירועים קבועים כל שבוע לפי שעון ישראל: שלוש פלישות פיוז'ן ו-EXP כפול בחמישי-שישי",
+        "לאנצ'ר לווינדוס שמוריד את המשחק ומתעדכן לבד",
+        "15 הישגים עם פרסים, משימות יומיות ושבועיות ופרס שגדל כשנכנסים כל יום",
+        "טקסטורות HD, מפלצות חדשות ומסכים חדשים לכניסה וליצירת דמות",
+        "האתר והלאנצ'ר בעברית ובאנגלית, והטקסטים בתוך המשחק כרגע באנגלית",
+        "פרויקט מעריצים לא רשמי, שמבוסס על הקוד הפתוח של OpenFusion"
+      ],
+      "image": "fusion-il.png",
+      "alt": "הלוגו של Fusion IL בחלל, ומתחתיו כוכב לכת ירוק ושביט ירוק שעף לעבר כדור הארץ",
+      "icon": "fusion-il-icon.png",
+      "accent": "#3fa62b",
+      "accent2": "#8dfc5a",
+      "links": [
+        { "label": "לאתר המשחק ולהורדה", "url": "https://fusionil.com/" }
+      ],
+      "en": {
+        "subtitle": "FusionFall in Israel",
+        "kicker": "Online game server",
+        "summary": "An Israeli community server for FusionFall, the Cartoon Network online game that shut down in 2013. Sign up on the site, download the launcher and start playing.",
+        "highlights": [
+          "Weekly events on Israel time: three Fusion Invasions, and Double EXP from Thursday to Friday",
+          "A Windows launcher that downloads the game and updates itself",
+          "15 achievements with rewards, daily and weekly missions, and a login reward that grows every day in a row",
+          "HD textures, new monsters, and new login and character creation screens",
+          "The site and the launcher are in Hebrew and English; the text inside the game is in English for now",
+          "An unofficial fan project, based on the open-source OpenFusion"
+        ],
+        "alt": "The Fusion IL logo in space, above a green planet and a green comet flying toward Earth",
+        "links": [
+          { "label": "Game website & download", "url": "https://fusionil.com/en/" }
+        ]
+      }
     }
   ],
 
@@ -308,7 +352,7 @@
       "categories_nav": "קטגוריות",
       "lang_switch": "English",
       "lang_short": "EN",
-      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia ותרגומי משחקים לעברית",
+      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia, Fusion IL ותרגומי משחקים לעברית",
       "cta": "לפרויקטים",
       "stat_projects": "פרויקטים",
       "stat_released": "שוחררו לציבור",
@@ -338,7 +382,7 @@
       "categories_nav": "Categories",
       "lang_switch": "עברית",
       "lang_short": "עב",
-      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia and Hebrew game translations",
+      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia, Fusion IL and Hebrew game translations",
       "cta": "See the projects",
       "stat_projects": "Projects",
       "stat_released": "Released",
