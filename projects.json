@@ -44,16 +44,16 @@
   },
 
   "categories": [
-    { "id": "games", "label": "משחקים", "blurb": "משחקים שאפשר להוריד ולשחק בהם אונליין.",
-      "en": { "label": "Games", "blurb": "Games you can download and play online." } },
     { "id": "apps", "label": "אפליקציות", "blurb": "כל אחת להורדה מהאתר שלה.",
       "en": { "label": "Apps", "blurb": "Each one can be downloaded from its own website." } },
+    { "id": "translations", "label": "תרגומים", "blurb": "תרגומי מעריצים לעברית למשחקי מחשב.",
+      "en": { "label": "Translations", "blurb": "Hebrew fan translations for PC games." } },
     { "id": "web", "label": "אתרים", "blurb": "פרויקטים שרצים ישר בדפדפן.",
       "en": { "label": "Websites", "blurb": "Projects that run right in the browser." } },
     { "id": "tools", "label": "כלים ובוטים", "blurb": "כלים שקוראים זיכרון, מאזינים לאודיו ובודקים חומרה.",
       "en": { "label": "Tools & bots", "blurb": "Tools that read memory, listen to audio and test hardware." } },
-    { "id": "translations", "label": "תרגומים", "blurb": "תרגומי מעריצים לעברית למשחקי מחשב.",
-      "en": { "label": "Translations", "blurb": "Hebrew fan translations for PC games." } }
+    { "id": "games", "label": "משחקים", "blurb": "משחקים שאפשר להוריד ולשחק בהם אונליין.",
+      "en": { "label": "Games", "blurb": "Games you can download and play online." } }
   ],
 
   "statuses": {
@@ -79,6 +79,7 @@
   "projects": [
     {
       "slug": "hinachti",
+      "started": "2026-09-05",
       "name": "הנחתי",
       "kicker": "אפליקציה לאנדרואיד",
       "category": "apps",
@@ -127,6 +128,7 @@
     },
     {
       "slug": "steam-switcher",
+      "started": "2026-09-24",
       "name": "Steam Switcher",
       "kicker": "תוכנה לווינדוס",
       "category": "apps",
@@ -177,6 +179,7 @@
 
     {
       "slug": "hebrew-game-translations",
+      "started": "2026-10-17",
       "name": "תרגומי משחקים לעברית",
       "kicker": "תרגומים לעברית",
       "category": "translations",
@@ -216,6 +219,7 @@
 
     {
       "slug": "bastion",
+      "started": "2026-12-07",
       "name": "Bastion",
       "kicker": "מאמת Steam לווינדוס",
       "category": "apps",
@@ -261,6 +265,7 @@
 
     {
       "slug": "emberia",
+      "started": "2026-10-31",
       "name": "Emberia",
       "subtitle": "אמבריה",
       "kicker": "אתר לשיחה עם דמות",
@@ -301,6 +306,7 @@
 
     {
       "slug": "fusion-il",
+      "started": "2026-12-09",
       "name": "Fusion IL",
       "subtitle": "FusionFall בישראל",
       "kicker": "שרת משחק אונליין",

@@ -868,6 +868,8 @@ def render_page(data, lang, base, today):
     showcase = render_showcase(projects, statuses, ui, root, lang)
 
     nav, sections, index = [], [], []
+    # The numbered list at the top runs from the first project to the newest one.
+    order = {p["slug"]: n for n, p in enumerate(sorted(projects, key=lambda p: p["started"]), start=1)}
     features = 0
     for c in cats:
         items = [p for p in projects if p["category"] == c["id"]]
@@ -884,12 +886,12 @@ def render_page(data, lang, base, today):
             flip = feature and features % 2 == 1
             features += feature
             cards.append(render_card(p, statuses, ui, root, lang, feature, flip))
-            index.append(
+            index.append((order[p["slug"]],
                 f'<li><a href="#{esc(p["slug"])}" style="{accent_vars(p)}">'
-                f'<span class="index-num" dir="ltr">{len(index) + 1:02d}</span>'
+                f'<span class="index-num" dir="ltr">{order[p["slug"]]:02d}</span>'
                 f'<span class="index-name"{other_dir(p["name"], lang)}>{esc(p["name"])}</span>'
                 f'<span class="index-meta">{esc(c["label"])} · '
-                f'<span class="sr">{esc(ui["status"])} </span>{esc(statuses[p["status"]])}</span></a></li>')
+                f'<span class="sr">{esc(ui["status"])} </span>{esc(statuses[p["status"]])}</span></a></li>'))
         sections.append(f"""
     <section class="category" id="{c['id']}" aria-labelledby="h-{c['id']}">
       <div class="category-head">
@@ -968,7 +970,7 @@ def render_page(data, lang, base, today):
         hero_class="hero--showcase" if showcase else "hero--solo",
         showcase=showcase,
         stats=stats,
-        index="".join(index),
+        index="".join(item for _, item in sorted(index)),
         index_class=" index--two" if len(index) > 6 else "",
         nav=(f'<a href="#about">{esc(ui["about_nav"])}</a>' if owner.get("about") else "") + "".join(nav),
         about=render_about(owner, lang),
@@ -1178,6 +1180,8 @@ def build():
             raise SystemExit(f"{p['slug']}: unknown category {p['category']!r}")
         if p["status"] not in statuses:
             raise SystemExit(f"{p['slug']}: unknown status {p['status']!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.get("started", "")):
+            raise SystemExit(f"{p['slug']}: needs a \"started\" date (YYYY-MM-DD)")
         device = p.get("device")
         if device and (device.get("type") not in SCREEN_WIDTHS or not device.get("screens")):
             raise SystemExit(f"{p['slug']}: a device needs a type ({sorted(SCREEN_WIDTHS)}) and screens")
