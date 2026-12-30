@@ -1,465 +1,64 @@
 {
-  "owner": {
-    "name": "ים",
-    "eyebrow": "תיק עבודות",
-    "title": "הפרויקטים של ים",
-    "lead": "אפליקציה לאנדרואיד, שלוש תוכנות לווינדוס, שרת משחק, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט אתר משלו.",
-    "site_url": "https://yamprojects.github.io/",
-    "donate": { "url": "https://ko-fi.com/yamt2000", "label": "תמיכה בפרויקטים", "en": { "label": "Support my projects" } },
-    "ads": { "client": "", "slots": { "between": "", "footer": "" } },
+  "site": {
+    "url": "https://yamprojects.github.io/",
+    "donate": "https://ko-fi.com/yamt2000",
     "search_console": "google1b9506e1c8f7c022",
-    "analytics": { "goatcounter": "" },
-    "about": {
-      "title": "קצת עליי",
-      "body": "אני ים, בן 26 מישראל, סטודנט שנה ב' לשיווק טכנולוגי. מאז שה-AI יצא לעולם אני בונה איתו פרויקטים מורכבים, מהרעיון ועד מוצר שאנשים משתמשים בו: אפליקציות לאנדרואיד ולווינדוס, שרת משחק, אתרים ותרגומים מלאים של משחקי מחשב לעברית. את הקוד אני בונה יחד עם AI (Vibe Coding), ומהלימודים אני מביא את החשיבה השיווקית: לכל פרויקט יש קהל, מטרה ואתר משלו. אני ממשיך ללמוד ולהתפתח, וכל פרויקט חדש מציב רף גבוה יותר.",
-      "points_title": "מה מייחד את הפרויקטים",
-      "points": [
-        { "icon": "hebrew", "title": "עברית קודם כול", "text": "הכול בנוי מימין לשמאל, בעברית ובאנגלית, ומשחקים שאני מתרגם מקבלים תרגום מלא בתוך המשחק עצמו." },
-        { "icon": "privacy", "title": "פרטיות", "text": "הנחתי עובדת בלי אינטרנט ולא שולחת מידע, ו-Steam Switcher לא שומרת סיסמאות." },
-        { "icon": "product", "title": "מוצר שלם", "text": "לכל פרויקט אתר משלו, הורדה ועדכונים, לא רק קוד." },
-        { "icon": "ai", "title": "AI ושיווק ביחד", "text": "בנייה מהירה עם AI, ותכנון שמתחיל מהשאלה למי המוצר ולמה." }
-      ],
-      "job_title": "סטודנט לשיווק טכנולוגי",
-      "country": "ישראל"
-    },
-    "en": {
-      "name": "Yam",
-      "about": {
-        "title": "About me",
-        "body": "I'm Yam, 26, from Israel, a second-year technology marketing student. Since AI arrived, I've been using it to build complex projects from idea to a product people actually use: Android and Windows apps, a game server, websites, and full Hebrew translations of PC games. I build the code together with AI (vibe coding), and from my studies I bring the marketing mindset: every project has an audience, a goal and a website of its own. I keep learning and growing, and every new project raises the bar.",
-        "points_title": "What makes the projects different",
-        "points": [
-          { "icon": "hebrew", "title": "Hebrew first", "text": "Everything is built right-to-left, in Hebrew and English, and the games I translate get a full translation inside the game itself." },
-          { "icon": "privacy", "title": "Privacy", "text": "Hinachti works offline and sends no data, and Steam Switcher never stores passwords." },
-          { "icon": "product", "title": "A complete product", "text": "Every project has its own website, downloads and updates, not just code." },
-          { "icon": "ai", "title": "AI and marketing together", "text": "Fast building with AI, and planning that starts from who the product is for and why." }
-        ],
-        "job_title": "Technology marketing student",
-        "country": "Israel"
-      },
-      "eyebrow": "My work",
-      "title": "Yam's Projects",
-      "lead": "An Android app, three Windows apps, a game server, a 3D character chat website and Hebrew game translations. Each project has its own website."
-    }
-  },
-
-  "categories": [
-    { "id": "apps", "label": "אפליקציות", "blurb": "כל אחת להורדה מהאתר שלה.",
-      "en": { "label": "Apps", "blurb": "Each one can be downloaded from its own website." } },
-    { "id": "translations", "label": "תרגומים", "blurb": "תרגומי מעריצים לעברית למשחקי מחשב.",
-      "en": { "label": "Translations", "blurb": "Hebrew fan translations for PC games." } },
-    { "id": "web", "label": "אתרים", "blurb": "פרויקטים שרצים ישר בדפדפן.",
-      "en": { "label": "Websites", "blurb": "Projects that run right in the browser." } },
-    { "id": "tools", "label": "כלים ובוטים", "blurb": "כלים שקוראים זיכרון, מאזינים לאודיו ובודקים חומרה.",
-      "en": { "label": "Tools & bots", "blurb": "Tools that read memory, listen to audio and test hardware." } },
-    { "id": "games", "label": "משחקים", "blurb": "משחקים שאפשר להוריד ולשחק בהם אונליין.",
-      "en": { "label": "Games", "blurb": "Games you can download and play online." } }
-  ],
-
-  "statuses": {
-    "released": "שוחרר",
-    "soon": "בקרוב",
-    "dev": "בפיתוח",
-    "alpha": "טרום-אלפא",
-    "working": "עובד",
-    "testing": "בבדיקה",
-    "experimental": "ניסיוני"
-  },
-
-  "statuses_en": {
-    "released": "Released",
-    "soon": "Coming soon",
-    "dev": "In development",
-    "alpha": "Pre-alpha",
-    "working": "Working",
-    "testing": "Testing",
-    "experimental": "Experimental"
-  },
-
-  "projects": [
-    {
-      "slug": "hinachti",
-      "started": "2026-09-05",
-      "name": "הנחתי",
-      "kicker": "אפליקציה לאנדרואיד",
-      "category": "apps",
-      "status": "released",
-      "version": "2.0.2",
-      "version_source": { "url": "https://hinachti.github.io/latest.json", "key": "versionName" },
-      "schema": { "type": "SoftwareApplication", "operatingSystem": "Android", "category": "LifestyleApplication" },
-      "summary": "אפליקציית אנדרואיד שעוזרת להקפיד על הנחת תפילין כל בוקר: הטלפון נפתח ברגע שמדווחים שהתפילין הונחו.",
-      "highlights": [
-        "זמני היום ל-54 ערים או לפי המיקום, מחושבים במכשיר עצמו",
-        "יודעת מתי לא מניחים: שבתות, חגים, חול המועד לפי המנהג, ובתשעה באב מניחים רק במנחה",
-        "סדר הנחת תפילין בנוסח אשכנז וספרד, פרשת השבוע ותהילים",
-        "עובדת בלי אינטרנט, ושום דבר לא נשלח לשום מקום"
-      ],
-      "image": "hinachti.jpg",
-      "alt": "תמונת קידום של הנחתי: טלפון עם מסך הסיום, והכיתוב «הנחת? לחיצה אחת, והיום מסומן.»",
-      "icon": "hinachti-icon.png",
-      "device": {
-        "type": "phone",
-        "screens": ["hinachti-morning.webp", "hinachti-calendar.webp", "hinachti-done.webp"],
-        "alt": "מסך הבוקר של הנחתי: «בוקר טוב. זמן להניח תפילין.», זמני היום והכפתור «הנחתי»"
-      },
-      "accent": "#b8892b",
-      "links": [
-        { "label": "לאתר האפליקציה", "url": "https://hinachti.github.io/" }
-      ],
-      "en": {
-        "name": "Hinachti",
-        "subtitle": "הנחתי",
-        "kicker": "Android app",
-        "summary": "An Android app that helps you keep up with laying tefillin every morning: the phone unlocks as soon as you confirm that you've laid them.",
-        "highlights": [
-          "Halachic times of day for 54 cities or by location, calculated on the device itself",
-          "Knows when tefillin aren't laid: Shabbat, festivals and Chol HaMoed by your custom, and on Tisha B'Av they're laid only at Mincha",
-          "The order of laying tefillin in Nusach Ashkenaz and Nusach Sefard, the weekly Torah portion and Psalms",
-          "Works offline, and nothing is sent anywhere"
-        ],
-        "alt": "Hinachti promo image: a phone showing the completion screen, with the Hebrew caption “Laid tefillin? One tap, and the day is marked.”",
-        "device": {
-          "alt": "Hinachti's morning screen in Hebrew: the greeting “Good morning. Time to lay tefillin.”, the times of day and the “Hinachti” (“I've laid them”) button"
-        },
-        "links": [
-          { "label": "App website (Hebrew)", "url": "https://hinachti.github.io/", "hreflang": "he" }
-        ]
-      }
-    },
-    {
-      "slug": "steam-switcher",
-      "started": "2026-09-24",
-      "name": "Steam Switcher",
-      "kicker": "תוכנה לווינדוס",
-      "category": "apps",
-      "status": "released",
-      "version": "1.1.0",
-      "version_source": { "url": "https://steam-switcher.gitlab.io/latest.json", "key": "version" },
-      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "UtilitiesApplication" },
-      "summary": "תוכנה קטנה ומהירה לווינדוס שמחליפה בין חשבונות Steam בלחיצה כפולה, בלי להקליד סיסמאות שוב.",
-      "highlights": [
-        "לא שומרת ולא מבקשת סיסמאות",
-        "מצב סטרימר שמסתיר את שמות המשתמש כש-OBS או Streamlabs פתוחים",
-        "מקש קיצור גלובלי, תפריט במגש המערכת ותצוגת רשימה או רשת",
-        "בלי דפדפן מוטמע ובלי שירותי רקע: נפתחת מיד"
-      ],
-      "image": "steam-switcher.png",
-      "crop": "top",
-      "alt": "צילום מסך של Steam Switcher בעברית: רשת של חשבונות עם אווטארים",
-      "icon": "steam-switcher-icon.svg",
-      "device": {
-        "type": "window",
-        "screens": ["steam-switcher.png", "steam-switcher-list.png"],
-        "alt": "Steam Switcher בעברית: רשת של חשבונות Steam עם אווטארים, ומאחוריה תצוגת הרשימה"
-      },
-      "accent": "#1f4fd1",
-      "links": [
-        { "label": "לאתר ולהורדה", "url": "https://steam-switcher.gitlab.io/he/" }
-      ],
-      "en": {
-        "kicker": "Windows app",
-        "summary": "A small, fast Windows app that switches between Steam accounts with a double-click, without typing passwords again.",
-        "highlights": [
-          "Never stores or asks for passwords",
-          "Streamer mode hides usernames while OBS or Streamlabs is open",
-          "A global hotkey, a tray menu and a list or grid view",
-          "No embedded browser and no background services: it opens instantly"
-        ],
-        "image": "steam-switcher-en.png",
-        "alt": "Steam Switcher screenshot: a grid of Steam accounts with avatars",
-        "device": {
-          "screens": ["steam-switcher-en.png", "steam-switcher-list-en.png"],
-          "alt": "Steam Switcher: a grid of Steam accounts with avatars, and the list view behind it"
-        },
-        "links": [
-          { "label": "Website & download", "url": "https://steam-switcher.gitlab.io/" }
-        ]
-      }
-    },
-
-    {
-      "slug": "hebrew-game-translations",
-      "started": "2026-10-17",
-      "name": "תרגומי משחקים לעברית",
-      "kicker": "תרגומים לעברית",
-      "category": "translations",
-      "status": "released",
-      "summary": "תרגומי מעריצים לעברית למשחקי מחשב, עם גופן עברי וכתיבה מימין לשמאל בתוך המשחק עצמו. הראשון הוא NARUTO: Ultimate Ninja STORM, כולו בעברית.",
-      "highlights": [
-        "נארוטו: כל הדיאלוגים, התפריטים, טבלת המהלכים והטקסט שבתוך התמונות – 7,330 שורות",
-        "גופן עברי שמתאים לסגנון של המשחק",
-        "כלים משלי לפתיחה ולבנייה מחדש של קבצי המשחק, ומתקין שבונה את העברית מהעותק של השחקן בלי להפיץ קבצי משחק"
-      ],
-      "image": "playivrit-logo.png",
-      "alt": "הלוגו של שחקו בעברית: בועת דיבור כתומה עם כפתור הפעלה, והכיתוב «שחקו בעברית, תרגומי משחקים לעברית»",
-      "flag": "il",
-      "schema": { "type": "WebSite", "inLanguage": "he" },
-      "icon": "playivrit-icon.svg",
-      "glyph": "א",
-      "accent": "#f07a1a",
-      "accent2": "#ffb547",
-      "links": [
-        { "label": "לאתר שחקו בעברית", "url": "https://playivrit.pages.dev/" }
-      ],
-      "en": {
-        "name": "Hebrew game translations",
-        "kicker": "Hebrew translations",
-        "summary": "Hebrew fan translations for PC games, with a Hebrew font and right-to-left text inside the game itself. The first is NARUTO: Ultimate Ninja STORM, fully in Hebrew.",
-        "highlights": [
-          "Naruto: all the dialogue, the menus, the move list and the text inside images – 7,330 lines",
-          "A Hebrew font that matches the game's style",
-          "My own tools for unpacking and rebuilding the game's files, and an installer that builds the Hebrew from the player's own copy without distributing game files"
-        ],
-        "alt": "The Playivrit logo: an orange speech bubble with a play button, and the site's Hebrew name and tagline, “Play in Hebrew, Hebrew game translations”",
-        "links": [
-          { "label": "Playivrit site (Hebrew)", "url": "https://playivrit.pages.dev/", "hreflang": "he" }
-        ]
-      }
-    },
-
-    {
-      "slug": "bastion",
-      "started": "2026-12-07",
-      "name": "Bastion",
-      "kicker": "מאמת Steam לווינדוס",
-      "category": "apps",
-      "status": "testing",
-      "version": "0.1.0",
-      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "SecurityApplication" },
-      "summary": "מאמת Steam Guard לווינדוס שבודק כל התחברות, טרייד ושינוי בחשבון לפני שאפשר לאשר אותם, וחוסם את מה שנראה כמו הונאה.",
-      "highlights": [
-        "חוסם QR מזויף, התחברות מאתר מתחזה, טריידים שגונבים פריטים ושינויים בחשבון",
-        "הסודות נשמרים במחשב בכספת מוצפנת (AES-256-GCM), וסיסמת מאסטר היא לבחירתכם",
-        "מייבא בבת אחת את כל תיקיית maFiles של SDA, או מחבר מאמת חדש לחשבון",
-        "בקשה חסומה עדיין אפשר לאשר, אבל רק אחרי המתנה של 30 שניות והקלדת משפט"
-      ],
-      "icon": "bastion-icon.svg",
-      "device": {
-        "type": "window",
-        "screens": ["bastion.png", "bastion-list.png"],
-        "alt": "Bastion בעברית: קוד Steam Guard מוסתר, ומתחתיו בקשה ליצירת מפתח Web API וטרייד חשוד, שניהם חסומים"
-      },
-      "accent": "#3e7fd1",
-      "accent2": "#5ba8ff",
-      "links": [
-        { "label": "לאתר ולהורדה", "url": "https://steam-switcher.gitlab.io/he/authenticator/" }
-      ],
-      "en": {
-        "kicker": "Steam authenticator for Windows",
-        "summary": "A Steam Guard authenticator for Windows that checks every sign-in, trade and account change before you can approve it, and blocks what looks like a scam.",
-        "highlights": [
-          "Blocks fake QR codes, sign-ins from fake sites, item-theft trades and account changes",
-          "The secrets stay on the PC in an encrypted vault (AES-256-GCM), and a master password is up to you",
-          "Imports a whole SDA maFiles folder at once, or links a new authenticator to an account",
-          "A blocked request can still be approved, but only after a 30-second wait and typing a sentence"
-        ],
-        "device": {
-          "screens": ["bastion-en.png", "bastion-list-en.png"],
-          "alt": "Bastion: a hidden Steam Guard code, and below it a Web API key request and a suspicious trade, both blocked"
-        },
-        "links": [
-          { "label": "Website & download", "url": "https://steam-switcher.gitlab.io/authenticator/" }
-        ]
-      }
-    },
-
-    {
-      "slug": "emberia",
-      "started": "2026-10-31",
-      "name": "Emberia",
-      "subtitle": "אמבריה",
-      "kicker": "אתר לשיחה עם דמות",
-      "category": "web",
-      "status": "dev",
-      "schema": { "type": "WebSite", "inLanguage": "he" },
-      "summary": "אתר שבו מדברים בצ'אט עם דמות מונפשת בתלת-ממד, בתוך עולם שלם בדפדפן. לגיל 18 ומעלה.",
-      "highlights": [
-        "הדמות זוכרת את השיחות עם כל משתמש, ואפשר לבחור לה בגדים",
-        "בית שמרהטים בעצמכם, בלחיצות או בבקשה בצ'אט",
-        "השיחות נשמרות מוצפנות, והשרת של האתר לא יכול לקרוא אותן",
-        "כל משתמש מחבר מודל משלו: Ollama במחשב או מפתח OpenRouter"
-      ],
-      "image": "emberia.jpg",
-      "hero": true,
-      "alt": "דמות עם שיער חום ארוך עומדת בפארק של Emberia: עצי דובדבן פורחים, שער טוריי אדום, איילים והר מושלג",
-      "icon": "emberia-icon.svg",
-      "accent": "#e0559a",
-      "accent2": "#ff9ccb",
-      "links": [
-        { "label": "לאתר Emberia", "url": "https://emberia.pages.dev/" }
-      ],
-      "en": {
-        "kicker": "Character chat website",
-        "summary": "A website where you chat with an animated 3D character, in a whole world that runs in the browser. For ages 18 and up.",
-        "highlights": [
-          "The character remembers its chats with each user, and you can pick its outfit",
-          "A home you furnish yourself, with clicks or by asking in the chat",
-          "Chats are stored encrypted, and the site's server can't read them",
-          "Each user connects their own model: Ollama on their PC or an OpenRouter key"
-        ],
-        "alt": "A character with long brown hair standing in Emberia's park: blossoming cherry trees, a red torii gate, deer and a snowy mountain",
-        "links": [
-          { "label": "Emberia website (Hebrew)", "url": "https://emberia.pages.dev/", "hreflang": "he" }
-        ]
-      }
-    },
-
-    {
-      "slug": "fusion-il",
-      "started": "2026-12-09",
-      "name": "Fusion IL",
-      "subtitle": "FusionFall בישראל",
-      "kicker": "שרת משחק אונליין",
-      "category": "games",
-      "status": "released",
-      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "GameApplication" },
-      "summary": "שרת קהילתי ישראלי ל-FusionFall, משחק הרשת של Cartoon Network שנסגר ב-2013. נרשמים באתר, מורידים את הלאנצ'ר ונכנסים לשחק.",
-      "highlights": [
-        "אירועים קבועים כל שבוע לפי שעון ישראל: שלוש פלישות פיוז'ן ו-EXP כפול בחמישי-שישי",
-        "לאנצ'ר לווינדוס שמוריד את המשחק ומתעדכן לבד",
-        "15 הישגים עם פרסים, משימות יומיות ושבועיות ופרס שגדל כשנכנסים כל יום",
-        "טקסטורות HD, מפלצות חדשות ומסכים חדשים לכניסה וליצירת דמות",
-        "האתר והלאנצ'ר בעברית ובאנגלית, והטקסטים בתוך המשחק כרגע באנגלית",
-        "פרויקט מעריצים לא רשמי, שמבוסס על הקוד הפתוח של OpenFusion"
-      ],
-      "image": "fusion-il.png",
-      "alt": "הלוגו של Fusion IL בחלל, ומתחתיו כוכב לכת ירוק ושביט ירוק שעף לעבר כדור הארץ",
-      "icon": "fusion-il-icon.png",
-      "accent": "#3fa62b",
-      "accent2": "#8dfc5a",
-      "links": [
-        { "label": "לאתר המשחק ולהורדה", "url": "https://fusionil.com/" }
-      ],
-      "en": {
-        "subtitle": "FusionFall in Israel",
-        "kicker": "Online game server",
-        "summary": "An Israeli community server for FusionFall, the Cartoon Network online game that shut down in 2013. Sign up on the site, download the launcher and start playing.",
-        "highlights": [
-          "Weekly events on Israel time: three Fusion Invasions, and Double EXP from Thursday to Friday",
-          "A Windows launcher that downloads the game and updates itself",
-          "15 achievements with rewards, daily and weekly missions, and a login reward that grows every day in a row",
-          "HD textures, new monsters, and new login and character creation screens",
-          "The site and the launcher are in Hebrew and English; the text inside the game is in English for now",
-          "An unofficial fan project, based on the open-source OpenFusion"
-        ],
-        "alt": "The Fusion IL logo in space, above a green planet and a green comet flying toward Earth",
-        "links": [
-          { "label": "Game website & download", "url": "https://fusionil.com/en/" }
-        ]
-      }
-    },
-
-    {
-      "slug": "mixify",
-      "started": "2026-12-30",
-      "name": "Mixify",
-      "kicker": "תוכנת מוזיקה לווינדוס",
-      "category": "apps",
-      "status": "released",
-      "version": "0.3.1",
-      "version_source": { "url": "https://mixify-app.pages.dev/update.json", "key": "version" },
-      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "MultimediaApplication" },
-      "summary": "תוכנה לווינדוס שמביאה את הפלייליסטים מ-Spotify ומ-YouTube ואת הלהיטים של Apple Music לחלון אחד, בעברית.",
-      "highlights": [
-        "לכל שיר, גם מרשימה של Spotify, התוכנה מוצאת סרטון ב-YouTube ומנגנת אותו בתוך החלון",
-        "DJ שבוחר שירים לפי הסגנון של פלייליסט קיים, ולומד ממה ששומעים ומדלגים",
-        "מילות השיר, רשימת התור ועמוד עם שירים חדשים מהאמנים שלכם",
-        "ממשיכה לנגן גם אחרי שסוגרים את החלון, ומתעדכנת לבד",
-        "הרשימות והחיבורים נשמרים רק במחשב. לחיבור צריך מפתחות משלכם מ-Spotify ומ-Google",
-        "פרויקט עצמאי שלא קשור לשירותים האלה. העיצוב מבוסס על הקוד הפתוח של Mystify"
-      ],
-      "icon": "mixify-icon.png",
-      "device": {
-        "type": "window",
-        "screens": ["mixify.webp", "mixify-dj.webp"],
-        "alt": "המסך הראשי של Mixify בעברית: הספרייה בצד ימין, השיר שמתנגן, סרטון קטן בפינה והצעות, ומאחוריו השיחה עם ה-DJ. השירים והעטיפות הם לדוגמה"
-      },
-      "accent": "#0f8f86",
-      "accent2": "#7a5cff",
-      "links": [
-        { "label": "לאתר ולהורדה", "url": "https://mixify-app.pages.dev/" }
-      ],
-      "en": {
-        "kicker": "Music app for Windows",
-        "summary": "A Windows app, in Hebrew, that brings your Spotify and YouTube playlists and the Apple Music charts into one window.",
-        "highlights": [
-          "For every song, including those from Spotify playlists, it finds a YouTube video and plays it inside the window",
-          "A DJ that picks songs in the style of a playlist you already have, and learns from what you play and skip",
-          "Song lyrics, a queue and a page with new releases from your artists",
-          "Keeps playing after you close the window, and updates itself",
-          "Your playlists and sign-ins stay on your PC. Connecting takes your own Spotify and Google keys",
-          "An independent project, not affiliated with these services. The design is based on the open-source Mystify"
-        ],
-        "device": {
-          "alt": "Mixify's home screen in Hebrew: the library on the right, the current song, a small video in the corner and suggestions, with the DJ chat behind it. The songs and covers are samples"
-        },
-        "links": [
-          { "label": "Website & download (Hebrew)", "url": "https://mixify-app.pages.dev/", "hreflang": "he" }
-        ]
-      }
-    }
-  ],
-
-  "ui": {
     "he": {
-      "skip": "דילוג לפרויקטים",
-      "nav": "ניווט ראשי",
-      "home": "לראש העמוד",
-      "categories_nav": "קטגוריות",
-      "lang_switch": "English",
-      "lang_short": "EN",
-      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia, Fusion IL, Mixify ותרגומי משחקים לעברית",
-      "cta": "לפרויקטים",
-      "stat_projects": "פרויקטים",
-      "stat_released": "שוחררו לציבור",
-      "stat_soon": "בקרוב",
-      "index": "בעמוד הזה",
-      "status": "סטטוס:",
-      "version": "גרסה",
-      "highlights": "בקצרה",
-      "more": "עוד פרטים",
-      "tech": "טכנולוגיות",
-      "footer": "© 2026 ים. כל הזכויות שמורות.",
-      "updated": "עודכן ב-",
-      "back_to_top": "חזרה למעלה",
-      "about_nav": "עליי",
-      "flag_il": "תרגום ישראלי",
-      "ad": "פרסומת",
-      "footer_ads": "© 2026 ים. כל הזכויות שמורות. האתר מציג פרסומות של Google.",
-      "ads_privacy": "איך Google משתמשת במידע בפרסומות",
-      "404_title": "הדף לא נמצא",
-      "404_body": "אולי הקישור ישן, או שהדף עבר למקום אחר.",
-      "404_home": "לכל הפרויקטים"
+      "title": "YAM PROJECTS | הפרויקטים של ים",
+      "person": "ים",
+      "job": "סטודנט לשיווק טכנולוגי",
+      "missing": ["הדף לא נמצא", "אולי הקישור ישן, או שהדף עבר למקום אחר.", "לכל הפרויקטים"],
+      "description": "סטודיו עצמאי לאפליקציות, תוכנות, משחקים ואתרים. לכל פרויקט אתר משלו.",
+      "headline": ["מהרעיון ועד", "המוצר השלם."],
+      "lead": "סטודיו עצמאי לאפליקציות, תוכנות, משחקים ואתרים. לכל פרויקט אתר משלו.",
+      "under": "כל אחד הוא עולם בפני עצמו.",
+      "about": "אני ים, סטודנט לשיווק טכנולוגי. אני בונה מוצרים שלמים יחד עם AI, ומתחיל כל אחד מהם בשאלה למי הוא מיועד ולמה.",
+      "values": [
+        ["עברית קודם כול", "הכול בנוי מימין לשמאל, בעברית ובאנגלית. משחקים שאני מתרגם מקבלים תרגום מלא בתוך המשחק עצמו."],
+        ["פרטיות", "הנחתי עובדת בלי אינטרנט ולא שולחת מידע, ו-Steam Switcher לא שומרת סיסמאות."],
+        ["מוצר שלם", "לכל פרויקט אתר משלו, הורדה ועדכונים. לא רק קוד."]
+      ],
+      "ending": ["הפרויקט הבא", "כבר בדרך."]
     },
     "en": {
-      "skip": "Skip to projects",
-      "nav": "Main navigation",
-      "home": "Back to the top of the page",
-      "categories_nav": "Categories",
-      "lang_switch": "עברית",
-      "lang_short": "עב",
-      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia, Fusion IL, Mixify and Hebrew game translations",
-      "cta": "See the projects",
-      "stat_projects": "Projects",
-      "stat_released": "Released",
-      "stat_soon": "Coming soon",
-      "index": "On this page",
-      "status": "Status:",
-      "version": "Version",
-      "highlights": "In short",
-      "more": "More details",
-      "tech": "Technologies",
-      "footer": "© 2026 Yam. All rights reserved.",
-      "updated": "Updated ",
-      "back_to_top": "Back to top",
-      "about_nav": "About",
-      "flag_il": "Israeli translation",
-      "ad": "Advertisement",
-      "footer_ads": "© 2026 Yam. All rights reserved. This site shows Google ads.",
-      "ads_privacy": "How Google uses data in ads",
-      "404_title": "Page not found",
-      "404_body": "The link may be old, or the page has moved.",
-      "404_home": "All projects"
+      "title": "YAM PROJECTS | Apps, software, games and websites",
+      "person": "Yam",
+      "job": "Technology marketing student",
+      "missing": ["Page not found", "The link may be old, or the page has moved.", "All projects"],
+      "description": "An independent studio for apps, software, games and websites. Every project has a site of its own.",
+      "headline": ["From first idea", "to finished product."],
+      "lead": "An independent studio for apps, software, games and websites. Every project has a site of its own.",
+      "under": "Each one is a world of its own.",
+      "about": "I'm Yam, a technology marketing student. I build complete products together with AI, and each one starts with who it is for and why.",
+      "values": [
+        ["Hebrew first", "Everything is built right to left, in Hebrew and English. The games I translate get a full translation inside the game itself."],
+        ["Privacy", "Hinachti works offline and sends no data, and Steam Switcher never stores passwords."],
+        ["A complete product", "Every project has its own website, downloads and updates. Not just code."]
+      ],
+      "ending": ["The next project", "is on its way."]
     }
-  }
+  },
+  "projects": [
+    { "id": "hinachti", "app": ["Android", "LifestyleApplication"], "accent": "#e9b04a", "status": "released", "screen": "phone", "shots": ["shot-hinachti-1", "shot-hinachti-2"], "world": "world-hinachti", "focus": 0.32,
+      "he": { "name": "הנחתי", "kind": "אפליקציה לאנדרואיד", "text": "עוזרת להקפיד על הנחת תפילין כל בוקר: הטלפון נפתח ברגע שמדווחים שהתפילין הונחו.", "url": "https://hinachti.github.io/" },
+      "en": { "name": "Hinachti", "kind": "Android app", "text": "Helps you keep up with tefillin every morning: the phone unlocks once you report that you put them on." } },
+    { "id": "steam-switcher", "app": ["Windows", "UtilitiesApplication"], "accent": "#7fa6ff", "status": "released", "screen": "square", "shots": ["shot-steam-1", "shot-steam-2"], "world": "world-steam-switcher", "focus": 0.36,
+      "he": { "name": "Steam Switcher", "kind": "תוכנה לווינדוס", "text": "מחליפה בין חשבונות Steam בלחיצה כפולה, בלי להקליד סיסמאות שוב.", "url": "https://steam-switcher.gitlab.io/he/" },
+      "en": { "name": "Steam Switcher", "kind": "Windows app", "text": "Switches between Steam accounts with a double click, without typing passwords again.", "url": "https://steam-switcher.gitlab.io/", "shots": ["shot-steam-en-1", "shot-steam-en-2"] } },
+    { "id": "playivrit", "accent": "#ff9d4d", "status": "released", "screen": "wide", "world": "world-playivrit", "focus": 0.4,
+      "he": { "name": "שחקו בעברית", "kind": "תרגום ישראלי למשחקי מחשב", "text": "תרגומי מעריצים מלאים, עם גופן עברי וכתיבה מימין לשמאל בתוך המשחק עצמו. הראשון: NARUTO: Ultimate Ninja STORM.", "url": "https://playivrit.pages.dev/" },
+      "en": { "name": "Play in Hebrew", "kind": "Hebrew game translations", "text": "Full fan translations with a Hebrew font and right-to-left text inside the game itself. The first is NARUTO: Ultimate Ninja STORM." } },
+    { "id": "bastion", "app": ["Windows", "SecurityApplication"], "accent": "#9cc3ea", "status": "testing", "screen": "square", "shots": ["shot-bastion-1", "shot-bastion-2"], "world": "world-bastion", "focus": 0.28,
+      "he": { "name": "Bastion", "kind": "מאמת Steam לווינדוס", "text": "בודק כל התחברות, טרייד ושינוי בחשבון לפני שמאשרים, וחוסם את מה שנראה כמו הונאה.", "url": "https://steam-switcher.gitlab.io/he/authenticator/" },
+      "en": { "name": "Bastion", "kind": "Steam authenticator for Windows", "text": "Checks every sign-in, trade and account change before you approve it, and blocks what looks like a scam.", "url": "https://steam-switcher.gitlab.io/authenticator/", "shots": ["shot-bastion-en-1", "shot-bastion-en-2"] } },
+    { "id": "emberia", "accent": "#ffa9cd", "status": "dev", "screen": "wide", "shots": ["shot-emberia-1"], "world": "world-emberia", "focus": 0.46,
+      "he": { "name": "Emberia", "kind": "עולם תלת-ממדי בדפדפן, 18+", "text": "מדברים בצ'אט עם דמות מונפשת שזוכרת את השיחות, בתוך עולם שלם בדפדפן.", "url": "https://emberia.pages.dev/" },
+      "en": { "name": "Emberia", "kind": "3D world in the browser, 18+", "text": "Chat with an animated character who remembers your conversations, inside a whole world in the browser." } },
+    { "id": "fusion-il", "app": ["Windows", "GameApplication"], "accent": "#8be36a", "status": "released", "screen": "wide", "shots": ["shot-fusion-1"], "world": "world-fusion-il", "focus": 0.36,
+      "he": { "name": "Fusion IL", "kind": "שרת משחק אונליין", "text": "שרת קהילתי ישראלי ל-FusionFall, משחק הרשת שנסגר ב-2013. נרשמים, מורידים ונכנסים לשחק.", "url": "https://fusionil.com/" },
+      "en": { "name": "Fusion IL", "kind": "Online game server", "text": "An Israeli community server for FusionFall, the online game that closed in 2013. Sign up, download and play.", "url": "https://fusionil.com/en/" } },
+    { "id": "mixify", "app": ["Windows", "MultimediaApplication"], "accent": "#6fd6cb", "status": "released", "screen": "wide", "shots": ["shot-mixify-1", "shot-mixify-2"], "world": "world-mixify", "focus": 0.36,
+      "he": { "name": "Mixify", "kind": "תוכנת מוזיקה לווינדוס", "text": "מביאה את הפלייליסטים מ-Spotify ומ-YouTube ואת הלהיטים של Apple Music לחלון אחד, בעברית.", "url": "https://mixify-app.pages.dev/" },
+      "en": { "name": "Mixify", "kind": "Windows music app", "text": "Brings your Spotify and YouTube playlists and Apple Music's hits into one window." } }
+  ]
 }

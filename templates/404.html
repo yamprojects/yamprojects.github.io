@@ -1,39 +1,21 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">$csp
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>$he_title · $title | $en_title · $title_en</title>
-  <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#f3f1fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#07070e" media="(prefers-color-scheme: dark)">
-  <!-- Root-absolute paths: GitHub Pages serves this page at whatever missing URL was asked for. -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/site.css">
+<meta charset="utf-8">
+{csp}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{he[0]} | {en[0]} | YAM PROJECTS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080b">
+<!-- Addresses from the root: GitHub Pages shows this page at whatever missing address was asked for. -->
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css?{stamp}">
 </head>
-<body class="static" style="$aurora">
-  $video
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <main class="notfound">
-    <div class="curtains" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <div class="notfound-panel">
-        <p class="notfound-code" dir="ltr" aria-hidden="true">404</p>
-        <div class="notfound-lang">
-          <h1>$he_title</h1>
-          <p class="lead">$he_body</p>
-          <a class="btn btn--glow" href="/" hreflang="he">$he_home $fwd</a>
-        </div>
-        <div class="notfound-lang" lang="en" dir="ltr">
-          <h2>$en_title</h2>
-          <p class="lead">$en_body</p>
-          <a class="btn btn--ghost" href="/en/" hreflang="en">$en_home $fwd</a>
-        </div>
-      </div>
-    </div>
-  </main>
+<body class="missing">
+<header class="top"><a class="brand" href="/" aria-label="YAM PROJECTS">{mark}<span dir="ltr">YAM PROJECTS</span></a></header>
+<main>
+  <div><h1>{he[0]}</h1><p>{he[1]}</p><a class="button" href="/">{he[2]}</a></div>
+  <div lang="en" dir="ltr"><h2>{en[0]}</h2><p>{en[1]}</p><a class="button" href="/en/">{en[2]}</a></div>
+</main>
 </body>
 </html>

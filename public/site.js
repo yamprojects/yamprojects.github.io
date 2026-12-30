@@ -1,272 +1,266 @@
-// Progressive enhancement only: the page is complete without this file. It is loaded with defer;
-// the .js class that the entrance animations wait for is set by a one-line script in <head>.
-(() => {
-  const root = document.documentElement;
+/* YAM PROJECTS: one fixed WebGL picture behind the page. Scrolling plays the film and
+   raises the water line from one project's world to the next. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const base = document.body.dataset.base;
 
-  // The hero's loops only run while it is on screen and the tab is visible (.still otherwise);
-  // a card's travelling border light only runs while that card is on screen (.lit).
-  const hero = document.querySelector('.hero');
-  let heroVisible = true;
-  let video = null;
-  const syncMotion = () => {
-    const still = document.hidden || !heroVisible;
-    root.classList.toggle('still', still);
-    root.classList.toggle('tab-hidden', document.hidden);
-    video?.sync(still);
-    sky?.sync(still);
-  };
-  document.addEventListener('visibilitychange', syncMotion);
-  if ('IntersectionObserver' in window) {
-    if (hero) {
-      new IntersectionObserver(([entry]) => {
-        heroVisible = entry.isIntersecting;
-        syncMotion();
-      }).observe(hero);
-    }
-    const lit = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const el = entry.target;
-        // sections join the numerals' shared 6 s loop at the page clock's current phase
-        if (entry.isIntersecting && el.classList.contains('category')) {
-          el.style.setProperty('--sweep-delay', `${-((document.timeline?.currentTime ?? performance.now()) % 6000).toFixed(0)}ms`);
-        }
-        el.classList.toggle('lit', entry.isIntersecting);
-      }
-    });
-    document.querySelectorAll('.card, .category').forEach((el) => lit.observe(el));
+/* ---------- content ----------
+   The projects themselves are in the page, written by tools/build.py from projects.json. */
+const WORLDS = $$('.world').map(el => ({
+  el, id: el.id, kind: el.dataset.kind, focus: +el.dataset.focus, accent: el.dataset.accent,
+  shots: !!$('.rig', el), src: el.dataset.world && `${base}${el.dataset.world}.webp`,
+}));
+$$('.wordmark').forEach(p => { let n = 0; p.innerHTML = [...p.textContent].map(c => c === ' ' ? '<b class="gap"></b>' : `<b style="--i:${n++}">${c}</b>`).join(''); });
+const lit = $('.light-up');
+lit.innerHTML = lit.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+
+/* ---------- menu ---------- */
+const menu = $('.menu'), menuButton = $('.menu-button'), preview = $('.menu-preview');
+menu.hidden = false;
+const openLabel = $('.menu-label').textContent;
+let returnFocus = false;
+function openMenu(on) {
+  if (on && !preview.children.length) preview.innerHTML = WORLDS.map(w => w.src ? `<img src="${w.src}" alt="">` : `<img src="${painted(w.accent).toDataURL('image/jpeg', .8)}" alt="">`).join('');
+  document.documentElement.classList.toggle('menu-open', on);
+  if (on && preview.children.length) [...preview.children].forEach((im, k) => im.classList.toggle('on', k === Math.max(0, rails.findIndex(a => a.classList.contains('on')))));
+  menuButton.setAttribute('aria-expanded', on);
+  $('.menu-label').textContent = on ? menuButton.dataset.closeLabel : openLabel;
+  $('main').inert = on; $('.rail').inert = on;
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (!on && returnFocus) menuButton.focus({ preventScroll: true });
+  returnFocus = false;
+}
+menuButton.onclick = () => openMenu(!document.documentElement.classList.contains('menu-open'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')) { returnFocus = true; openMenu(false); } });
+$$('[data-close],.brand').forEach(a => a.addEventListener('click', () => openMenu(false)));
+$$('.menu-list a').forEach((a, i) => {
+  const show = () => [...preview.children].forEach((im, k) => im.classList.toggle('on', k === i));
+  a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
+});
+
+/* ---------- jumps ---------- */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = $(a.getAttribute('href')); if (!t) return;
+  e.preventDefault();
+  let y = t.getBoundingClientRect().top + scrollY;
+  if (a.closest('.rail')) y += (t.offsetHeight - innerHeight) * .62;
+  scrollTo({ top: y, behavior: calm || Math.abs(y - scrollY) > innerHeight * 5 ? 'auto' : 'smooth' });
+  if (a.closest('.skip')) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+}));
+
+/* ---------- picture ---------- */
+const FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D uA,uB; uniform vec2 uRes; uniform vec4 uSizeA,uSizeB; // width, height, focus x, zoom
+uniform float uTallA,uTallB; // on a tall screen a wide picture takes only the upper part
+uniform float uLine,uTime,uSoftA,uSoftB,uDimA,uDimB,uLight; uniform vec2 uPan; uniform vec4 uDrop[10];
+out vec4 o;
+vec2 cover(vec2 uv,vec4 s,float tall){ uv.y/=tall; float r=(uRes.x/(uRes.y*tall))/(s.x/s.y); vec2 k=r>1.?vec2(1.,1./r):vec2(r,1.); vec2 f=vec2(s.z,.5); vec2 c=clamp(f,k*.5,1.-k*.5); return (uv-.5)*k/s.w+c+uPan*.012; }
+vec3 pick(sampler2D t,vec2 uv,float b){
+  if(b<.05) return texture(t,uv).rgb;
+  vec2 p=b*3.2/uRes; vec3 c=textureLod(t,uv,b).rgb*2.;
+  c+=textureLod(t,uv+p*vec2(1.,.6),b).rgb+textureLod(t,uv+p*vec2(-.6,1.),b).rgb+textureLod(t,uv+p*vec2(-1.,-.6),b).rgb+textureLod(t,uv+p*vec2(.6,-1.),b).rgb; return c/6.; }
+vec3 fade(vec3 c,float y,float tall){ return tall>.99?c:mix(c,vec3(.02,.031,.043),smoothstep(.62,1.,y/tall)); }
+float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes; uv.y=1.-uv.y; vec2 asp=vec2(uRes.x/uRes.y,1.);
+  vec2 off=vec2(0.); float shine=0.;
+  for(int i=0;i<10;i++){ vec4 d=uDrop[i]; if(d.w<=0.||d.z>3.) continue;
+    vec2 v=(uv-d.xy)*asp; float r=length(v)+1e-4, front=d.z*.34;
+    float ring=exp(-pow((r-front)*13.,2.))*exp(-d.z*1.7)*d.w; float w=sin((r-front)*95.)*ring;
+    off+=v/r*w*.011; shine+=w*.05; }
+  float live=smoothstep(0.,.06,uLine)*smoothstep(1.,.94,uLine);
+  float wave=(sin(uv.x*7.+uTime*1.25)*.0075+sin(uv.x*17.-uTime*1.9)*.0032+sin(uv.x*41.+uTime*2.7)*.0011)*live;
+  float s=uv.y-(uLine+wave)+off.y*2.;
+  vec3 c;
+  if(s<0.){
+    c=fade(pick(uA,cover(uv+off,uSizeA,uTallA),uSoftA)*uDimA,uv.y,uTallA);
+    c*=1.-.35*exp(s*70.)*live;
+  } else {
+    float near=exp(-s*9.)*live;
+    vec2 bend=vec2(sin(uv.y*46.-uTime*2.2+uv.x*9.)*.010,-.055*exp(-s*22.)+sin(uv.x*30.+uTime*1.6)*.006)*near;
+    c=fade(pick(uB,cover(uv+off+bend,uSizeB,uTallB),uSoftB)*uDimB,uv.y,uTallB);
+    c+=vec3(.55,.66,.68)*(.05*exp(-s*26.))*live;
   }
-
-  // The stats count up from 0 the first time they are seen (the page holds the real numbers,
-  // so without this script, or with reduced motion, they simply show).
-  const stats = document.querySelector('.stats');
-  if (stats && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cells = [...stats.querySelectorAll('dd')].map((dd) => ({ dd, to: Number(dd.textContent) }))
-      .filter((c) => Number.isFinite(c.to) && c.to > 0);
-    const once = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      once.disconnect();
-      // keep each number's width, so nothing moves while it counts
-      cells.forEach((c) => { c.dd.style.minWidth = `${String(c.to).length}ch`; c.dd.textContent = '0'; });
-      // about ten text updates, not one per frame: each one is a small layout
-      const t0 = performance.now(), length = 900;
-      let last = 0;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / length), ease = 1 - (1 - k) ** 3;
-        if (k === 1 || now - last > 90) {
-          last = now;
-          cells.forEach((c) => { c.dd.textContent = String(Math.round(c.to * ease)); });
-        }
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: .6 });
-    once.observe(stats);
+  c+=vec3(.86,.94,.95)*(exp(-abs(s)*560.)*.62+exp(-abs(s)*90.)*.07)*live;
+  c+=shine;
+  c*=1.-.30*dot((uv-.5)*vec2(1.1,1.),(uv-.5)*vec2(1.1,1.))*2.;
+  c+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.022;
+  o=vec4(c*uLight,1.);
+}`;
+const canvas = $('#gl'), gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+let U = {}, pictures = {};
+function program() {
+  const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram();
+  gl.attachShader(p, make(gl.VERTEX_SHADER, `#version 300 es
+  void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0.,1.); }`));
+  gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
+  for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const u = gl.getActiveUniform(p, i).name; U[u.replace('[0]', '')] = gl.getUniformLocation(p, u); }
+  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
+}
+function texture(source, w, h, mips, keep) {
+  const t = keep || { id: gl.createTexture() };
+  t.w = w; t.h = h; gl.bindTexture(gl.TEXTURE_2D, t.id);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.MIRRORED_REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+  return t;
+}
+/* a project without a picture of its own gets a lit background in its colour */
+function painted(accent) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 576;
+  g.fillStyle = '#05080b'; g.fillRect(0, 0, 1024, 576);
+  for (const [x, y, r, a] of [[330, 250, 520, '88'], [150, 520, 420, '3c'], [700, 60, 360, '2e']]) {
+    const s = g.createRadialGradient(x, y, 0, x, y, r); s.addColorStop(0, accent + a); s.addColorStop(1, accent + '00');
+    g.fillStyle = s; g.fillRect(0, 0, 1024, 576);
   }
+  return c;
+}
+const coming = new Set();
+function stock(at) {
+  WORLDS.forEach((w, i) => {
+    const away = Math.abs(i - at), have = pictures[w.id];
+    if (away > 4 && have) { gl.deleteTexture(have.id); delete pictures[w.id]; }
+    if (away > 2 || have || coming.has(w.id)) return;
+    if (!w.src) { const c = painted(w.accent); pictures[w.id] = texture(c, c.width, c.height, true); return; }
+    coming.add(w.id);
+    loadPicture(w.src).then(im => im.decode().then(() => { pictures[w.id] = texture(im, im.width, im.height, true); }))
+      .catch(() => { w.src = ''; }).finally(() => coming.delete(w.id));
+  });
+}
+const loadPicture = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
 
-  // The sky in the hero: the star layers shift a little with the pointer (desktop) and with the
-  // scroll, at three depths, and meteors cross it now and then. Everything stops while the hero
-  // is off screen or the tab is hidden.
-  const space = document.querySelector('.space');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let sky = null;
-  if (space && !calm.matches) {
-    const layers = [['.stars--far', .12, 6], ['.stars--mid', .22, 12], ['.stars--near', .34, 20]]
-      .map(([sel, scrollK, pointerK]) => ({ el: space.querySelector(sel), scrollK, pointerK }));
-    let px = 0, py = 0, sy = 0, queued = false;
-    const apply = () => {
-      queued = false;
-      for (const l of layers) {
-        l.el.style.transform = `translate3d(${(px * l.pointerK).toFixed(1)}px, ${(py * l.pointerK + sy * l.scrollK).toFixed(1)}px, 0)`;
-      }
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(apply); } };
-    addEventListener('scroll', () => { if (heroVisible) { sy = scrollY; queue(); } }, { passive: true });
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      addEventListener('pointermove', (e) => {
-        if (!heroVisible) return;
-        px = e.clientX / innerWidth - .5;
-        py = e.clientY / innerHeight - .5;
-        queue();
-      }, { passive: true });
-    }
+/* the film: seeks are merged, so a fast scroll never piles up */
+const film = document.createElement('video');
+Object.assign(film, { muted: true, playsInline: true, preload: 'auto' });
+let filmReady = false, wanted = 0, filmTexture = null;
+async function loadFilm() {
+  const small = Math.min(innerWidth, innerHeight) < 700;
+  const poster = await loadPicture(base + 'film-poster.webp');
+  filmTexture = texture(poster, poster.width, poster.height, false);
+  if (calm) return;
+  const blob = await (await fetch(base + (small ? 'film-small.mp4' : 'film.mp4'))).blob();
+  film.src = URL.createObjectURL(blob);
+  await new Promise((ok, no) => { film.onloadeddata = ok; film.onerror = no; });
+  film.onseeked = () => { paintFilm(); seek(); };
+  filmReady = true; film.currentTime = .001;
+  addEventListener('touchstart', () => film.play().then(() => film.pause()).catch(() => {}), { once: true, passive: true });
+}
+function paintFilm() { texture(film, film.videoWidth, film.videoHeight, false, filmTexture); }
+function seek() { if (filmReady && !film.seeking && Math.abs(film.currentTime - wanted) > .02) film.currentTime = wanted; }
 
-    // Meteors: three pooled streak elements. Each flight is one Web Animations transform and
-    // opacity animation, which the compositor runs on its own, so a meteor costs the page no
-    // work per frame (no canvas, no requestAnimationFrame, nothing allocated while it flies).
-    const phone = matchMedia('(max-width: 430px)');
-    const pool = [...space.querySelectorAll('.meteors i')];
-    let timer = 0, running = false, first = true;
-    const launch = (big) => {
-      const m = pool.find((el) => !el.flight || el.flight.playState === 'finished' || el.flight.playState === 'idle');
-      if (!m) return;
-      const r = space.getBoundingClientRect();
-      const w = r.width, h = r.height;
-      const dir = Math.random() < .5 ? 1 : -1;     // falling to the right or to the left
-      const a = big ? .42 : .3 + Math.random() * .32;
-      const len = big ? 420 : 150 + Math.random() * 120;
-      const dist = (big ? 1.5 : .75 + Math.random() * .45) * (big ? 1150 : 700 + Math.random() * 450);
-      const x0 = dir > 0 ? Math.random() * w * .6 : w * .4 + Math.random() * w * .6;
-      const y0 = Math.random() * h * .3;
-      const deg = (dir > 0 ? a : Math.PI - a) * 180 / Math.PI;
-      const x1 = x0 + Math.cos(a) * dir * dist, y1 = y0 + Math.sin(a) * dist;
-      m.classList.toggle('big', big);
-      m.style.width = `${Math.round(len)}px`;
-      const at = (x, y, s) => `translate(${(x - len).toFixed(0)}px, ${y.toFixed(0)}px) rotate(${deg.toFixed(1)}deg) scaleX(${s})`;
-      m.flight = m.animate([
-        { transform: at(x0, y0, .35), opacity: 0 },
-        { opacity: 1, offset: .15 },
-        { transform: at((x0 + x1) / 2, (y0 + y1) / 2, 1), opacity: 1, offset: .6 },
-        { transform: at(x1, y1, 1), opacity: 0 },
-      ], { duration: (big ? 1.5 : .75 + Math.random() * .45) * 1000, easing: 'linear' });
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!running) return;
-      // the first one waits until the page has settled
-      const wait = (first || phone.matches ? 5000 : 3000) + Math.random() * 4000;
-      first = false;
-      timer = setTimeout(() => {
-        launch(Math.random() < .1);
-        if (!phone.matches && Math.random() < .25) setTimeout(() => running && launch(false), 250 + Math.random() * 600);
-        schedule();
-      }, wait);
-    };
-    sky = {
-      sync(still) {
-        if (still === !running) return;
-        running = !still;
-        if (running) schedule();
-        else { clearTimeout(timer); pool.forEach((m) => m.flight?.cancel()); }
-      },
-    };
+/* ---------- water drops under the pointer ---------- */
+const drops = Array.from({ length: 10 }, () => ({ x: 0, y: 0, born: -99, force: 0 })); let nextDrop = 0, lastDrop = [-1, -1];
+const pointer = { x: .5, y: .5, sx: .5, sy: .5 };
+function drop(x, y, force) { Object.assign(drops[nextDrop++ % 10], { x: x / innerWidth, y: y / innerHeight, born: performance.now() / 1000, force }); }
+if (!calm) {
+  addEventListener('pointermove', e => {
+    pointer.x = e.clientX / innerWidth; pointer.y = e.clientY / innerHeight;
+    if (Math.hypot(e.clientX - lastDrop[0], e.clientY - lastDrop[1]) > 90) { lastDrop = [e.clientX, e.clientY]; drop(e.clientX, e.clientY, .55); }
+  }, { passive: true });
+  addEventListener('pointerdown', e => drop(e.clientX, e.clientY, 1.5), { passive: true });
+}
+
+/* pointer label over a project's screen, and buttons that lean towards the pointer */
+if (fine && !calm) {
+  const cursor = $('.cursor'); let cx = 0, cy = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function follow() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cursor.style.translate = `${cx}px ${cy}px`; requestAnimationFrame(follow); })();
+  $$('.rig').forEach(r => { r.onpointerenter = () => cursor.classList.add('on'); r.onpointerleave = () => cursor.classList.remove('on'); });
+  $$('.button,.go').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+
+/* ---------- one loop ---------- */
+const parts = [{ el: $('.hero'), film: 1 }, ...WORLDS.map(w => ({ el: w.el, w })), { el: $('.about'), film: 1 }, { el: $('.end'), film: 1 }];
+const heroMark = $$('.hero .wordmark b'), heroCopy = $('.hero-copy'), under = $$('.under span'), words = $$('span', lit), endMark = $$('.end .wordmark b'), rails = $$('.rail a');
+let vh = innerHeight, tops = [], smooth = scrollY, light = 0, started = 0;
+function measure() {
+  vh = innerHeight; parts.forEach(p => { p.top = p.el.getBoundingClientRect().top + scrollY; p.h = p.el.offsetHeight; });
+  const k = Math.min(devicePixelRatio || 1, 1.5), box = canvas.getBoundingClientRect(), max = 2300;
+  const w = Math.min(max, Math.round(box.width * k)); canvas.width = w; canvas.height = Math.round(w * box.height / box.width);
+  // where the film's horizon lies on this screen: the name sinks behind it
+  $('.horizon').style.height = `${50 + 7.6 * Math.max(1, innerWidth / vh / (16 / 9))}%`;
+  if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+}
+const gone = p => clamp((scrollY - (p.top + p.h - vh)) / vh); // how far a part has already left the screen
+const part = p => clamp((smooth - p.top) / Math.max(1, p.h - vh));
+function look(p) {
+  if (p.film) return { t: filmTexture, z: 1.03, f: .5, soft: 0, dim: p.el.id === 'about' ? .62 : 1 };
+  const q = part(p), shown = ease(.14, .5, q);
+  return { t: pictures[p.w.id], z: 1.16 - .1 * clamp((smooth - p.top + vh) / (p.h + vh)), f: p.w.focus, soft: p.w.shots ? shown * 3 : 0, dim: 1 - (p.w.shots ? shown * .42 : 0) };
+}
+function frame(ms) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const time = ms / 1000, y = scrollY;
+  smooth += (y - smooth) * (calm ? 1 : .16); if (Math.abs(y - smooth) < .3) smooth = y;
+  pointer.sx += (pointer.x - pointer.sx) * .06; pointer.sy += (pointer.y - pointer.sy) * .06;
+  const mx = pointer.sx - .5, my = pointer.sy - .5;
+
+  // opening
+  const [hero] = parts, end = parts[parts.length - 1], h = part(hero);
+  if (y < hero.h) {
+    heroMark.forEach((b, i) => { const k = ease(.02 + i * .004, .25 + i * .004, h); b.style.transform = `translateY(${k * 48}vh)`; });
+    const c = ease(.03, .2, h); heroCopy.style.transform = `translateY(${-c * 16}vh)`; heroCopy.style.opacity = 1 - c; heroCopy.inert = c > .8;
+    under.forEach((s, i) => { const a = ease(.5 + i * .09, .66 + i * .09, h); s.style.opacity = a * (1 - ease(.2, .62, gone(hero))); s.style.transform = `translateY(${(1 - a) * 9}vh) scale(${.94 + a * .06})`; });
   }
+  // worlds
+  let active = -1;
+  parts.forEach((p, i) => {
+    if (!p.w) return;
+    const near = y + vh > p.top - 50 && y < p.top + p.h + 50; if (!near) return;
+    p.el.classList.toggle('on', y > p.top - vh * .45);
+    if (y >= p.top - vh * .5 && y < p.top + p.h - vh * .5) active = i - 1;
+    const q = part(p), k = calm ? 1 : ease(.1, .5, q), rig = p.rig ||= $('.rig', p.el);
+    const phone = p.w.kind === 'phone'; (p.words ||= $('.words', p.el)).style.opacity = 1 - ease(.12, .5, gone(p));
+    if (rig) rig.style.transform = `translate3d(0,${(1 - k) * 105}vh,${(1 - k) * -300}px) rotateX(${(1 - k) * 42 - my * 9}deg) rotateY(${(phone ? 17 : 13) - q * 9 + mx * 13}deg) rotateZ(${(1 - k) * -5}deg)`;
+  });
+  rails.forEach((a, i) => a.classList.toggle('on', i === active)); $('.rail').classList.toggle('off', active < 0);
+  // about: the sentence lights up word by word
+  const r = lit.getBoundingClientRect();
+  if (r.top < vh && r.bottom > 0) { const k = clamp((vh * .86 - r.top) / (vh * .3 + r.height)); words.forEach((s, i) => s.style.setProperty('--o', calm ? 1 : .16 + .84 * clamp(k * words.length * 1.15 - i))); }
+  if (y + vh > end.top) { const e = part(end); endMark.forEach((b, i) => { const k = calm ? 1 : ease(.25 + i * .025, .72 + i * .025, e); b.style.transform = `translateY(${(1 - k) * 110}%)`; }); }
 
-  // The version pills follow the projects' own sites: each project's latest.json is read once
-  // (two small requests, skipped under Save-Data) and a newer version replaces the text.
-  const versioned = [...document.querySelectorAll('[data-version-url]')];
-  if (versioned.length && 'fetch' in window && navigator.connection?.saveData !== true) {
-    const check = () => {
-      const groups = new Map();
-      for (const el of versioned) {
-        const url = el.dataset.versionUrl;
-        if (!groups.has(url)) groups.set(url, []);
-        groups.get(url).push(el);
-      }
-      for (const [url, els] of groups) {
-        fetch(url, { credentials: 'omit' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            const value = data && String(data[els[0].dataset.versionKey] ?? '').trim();
-            if (!value || !/^\d+(\.\d+){1,3}$/.test(value)) return;
-            for (const el of els) if (el.textContent !== `v${value}`) el.textContent = `v${value}`;
-          })
-          .catch(() => {});
-      }
-    };
-    const later = () => (window.requestIdleCallback || setTimeout)(check, { timeout: 3000 });
-    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
-  }
+  // film time: down in the opening, back up at the end
+  const length = (film.duration || 12) - .08;
+  wanted = y < hero.top + hero.h ? h * length : (1 - (y + vh > end.top ? part(end) : 0)) * length; seek();
 
-  // The background video. Its sources (WebM, then MP4; 540p up to 900px wide) are attached only
-  // the first time it is actually going to play: after the page has loaded and the browser is
-  // idle, with motion allowed, no Save-Data, the hero on screen and the tab visible. It fades in
-  // while playing (is-playing follows play and pause) and switches files when the color scheme or
-  // the width class changes.
-  const box = document.querySelector('.bg-video');
-  const clip = box?.querySelector('video');
-  if (clip) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const dark = matchMedia('(prefers-color-scheme: dark)');
-    const small = matchMedia('(max-width: 900px)');
-    const saveData = navigator.connection?.saveData === true;
-    let loaded = '', wanted = false, ready = false, settle = 0;
-    const update = () => {
-      clearTimeout(settle);
-      if (!ready || !wanted || reduce.matches || saveData) {
-        if (!clip.paused) clip.pause();
-        return;
-      }
-      // The first time, wait until the page has settled (a link to #translations scrolls the
-      // hero away right after load), so nothing is fetched for a video that would not play.
-      if (!loaded) {
-        settle = setTimeout(() => { if (wanted) attach(); }, 900);
-        return;
-      }
-      attach();
-    };
-    const attach = () => {
-      const name = `bg-${dark.matches ? 'dark' : 'light'}${small.matches ? '-720' : ''}`;
-      if (name !== loaded) {
-        loaded = name;
-        box.classList.remove('is-playing');
-        clip.innerHTML = `<source src="${box.dataset.base}${name}.webm" type="video/webm">`
-          + `<source src="${box.dataset.base}${name}.mp4" type="video/mp4">`;
-        clip.load();
-      }
-      clip.play().catch(() => {}); // autoplay refused: the poster stays, which is fine
-    };
-    clip.addEventListener('playing', () => box.classList.add('is-playing'));
-    clip.addEventListener('pause', () => box.classList.remove('is-playing'));
-    [reduce, dark, small].forEach((m) => m.addEventListener('change', update));
-    video = { sync(still) { wanted = !still; update(); } };
-    const start = () => (window.requestIdleCallback || setTimeout)(() => { ready = true; update(); }, { timeout: 2000 });
-    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-  }
-  syncMotion();
-
-  // Spotlight: the glow and the bright edge of a card follow the pointer (once per frame).
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    for (const card of document.querySelectorAll('.card')) {
-      let frame = 0, x = 0, y = 0;
-      card.addEventListener('pointermove', (e) => {
-        x = e.clientX; y = e.clientY;
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${x - r.left}px`);
-          card.style.setProperty('--my', `${y - r.top}px`);
-        });
-      });
-      card.addEventListener('pointerleave', () => {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        card.style.removeProperty('--mx');
-        card.style.removeProperty('--my');
-      });
-    }
-  }
-
-  // The category bar fades at an edge that has more links past it. Browsers with scroll-driven
-  // animations do this in CSS alone; the others get the same two variables from here.
-  const cats = document.querySelector('.cats');
-  if (cats && !CSS.supports('animation-timeline: scroll()')) {
-    const fade = () => {
-      const max = cats.scrollWidth - cats.clientWidth;
-      const pos = Math.abs(cats.scrollLeft);
-      cats.style.setProperty('--fade-start', max > 1 && pos > 1 ? '28px' : '0px');
-      cats.style.setProperty('--fade-end', max > 1 && pos < max - 1 ? '28px' : '0px');
-    };
-    cats.addEventListener('scroll', fade, { passive: true });
-    addEventListener('resize', fade);
-    fade();
-  }
-
-  if (!('IntersectionObserver' in window)) return;
-
-  // The category link of the section on screen lights up.
-  const links = new Map([...document.querySelectorAll('.cats a')].map((a) => [a.hash.slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const link = links.get(entry.target.id);
-      if (!link) continue;
-      if (entry.isIntersecting) {
-        links.forEach((a) => a.removeAttribute('aria-current'));
-        link.setAttribute('aria-current', 'location');
-      } else if (link.hasAttribute('aria-current') && entry.boundingClientRect.top > 0) {
-        link.removeAttribute('aria-current');
-      }
-    }
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  document.querySelectorAll('.category, .about').forEach((s) => spy.observe(s));
-})();
+  if (!gl || !filmTexture) return;
+  let a = parts.findIndex(p => smooth < p.top + p.h - 1); if (a < 0) a = parts.length - 1;
+  const A = parts[a], B = parts[a + 1] || A, line = (A.top + A.h - smooth) / vh;
+  const la = look(A), lb = look(B);
+  light = clamp((ms - started) / 1400);
+  const bind = (unit, l) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (l.t || filmTexture).id); };
+  bind(0, la); bind(1, lb);
+  const size = (u, l) => { const t = l.t || filmTexture; gl.uniform4f(u, t.w, t.h, l.f, l.z); };
+  size(U.uSizeA, la); size(U.uSizeB, lb);
+  const tall = canvas.width / canvas.height < .8 ? .58 : 1;
+  gl.uniform1f(U.uTallA, A.film ? 1 : tall); gl.uniform1f(U.uTallB, B.film ? 1 : tall);
+  gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uLine, A.film && B.film ? 2 : line); gl.uniform1f(U.uTime, calm ? 0 : time % 600);
+  gl.uniform1f(U.uSoftA, la.soft); gl.uniform1f(U.uSoftB, lb.soft);
+  const dimA = A.film && B.film ? la.dim + (lb.dim - la.dim) * clamp(1 - line) : la.dim;
+  gl.uniform1f(U.uDimA, la.t ? dimA : 0); gl.uniform1f(U.uDimB, lb.t ? lb.dim : 0); gl.uniform1f(U.uLight, light * light * (3 - 2 * light));
+  gl.uniform2f(U.uPan, mx, my);
+  gl.uniform4fv(U.uDrop, drops.flatMap(d => [d.x, d.y, time - d.born, d.force]));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+measure(); addEventListener('resize', measure); new ResizeObserver(measure).observe($('main'));
+if (gl) {
+  program();
+  loadFilm().catch(e => console.warn('film', e)).then(() => { });
+  let at = null;
+  setInterval(() => { const i = parts.findIndex(p => scrollY < p.top + p.h - vh * .5), now = (i < 0 ? parts.length : i) - 1; if (now !== at || coming.size) stock(at = now); }, 200);
+} else {
+  document.documentElement.classList.add('no-gl');
+  WORLDS.forEach(w => { $('.stick', w.el).style.backgroundImage = `url(${w.src || painted(w.accent).toDataURL('image/jpeg', .8)})`; });
+}
+started = performance.now(); requestAnimationFrame(frame);

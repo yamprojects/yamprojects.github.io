@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{lang}" dir="{dir}">
+<head>
+<meta charset="utf-8">
+{csp}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{robots}<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="theme-color" content="#05080b">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="he" href="{url}">
+<link rel="alternate" hreflang="en" href="{url}en/">
+<link rel="alternate" hreflang="x-default" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YAM PROJECTS">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="{locale}">
+<meta property="og:image" content="{url}{share}?{stamp}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YAM PROJECTS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="{base}site.webmanifest">
+<link rel="apple-touch-icon" href="{base}apple-touch-icon.png">
+<link rel="icon" href="{base}mark.svg" type="image/svg+xml">
+<link rel="preload" href="{base}heebo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{base}site.css?{stamp}">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{data}</script>
+</head>
+<body data-base="{base}" style="--n:{count}">
+<a class="skip" href="#{first}">{t[skip]}</a>
+<div class="scene" aria-hidden="true"><canvas id="gl"></canvas><div class="shade"></div></div>
+
+<header class="top">
+  <a class="brand" href="#start" aria-label="YAM PROJECTS, {t[top]}">{mark}<span dir="ltr">YAM PROJECTS</span></a>
+  <div class="tools">
+    <a class="lang" href="{other}" lang="{other_lang}" hreflang="{other_lang}">{t[other]}</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-close-label="{t[close]}"><span class="menu-label">{t[all]}</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="{t[all]}" hidden>
+  <div class="menu-preview" aria-hidden="true"></div>
+  <ol class="menu-list">{menu}</ol>
+  <div class="menu-foot"><a href="#about" data-close>{t[about]}</a><a href="{donate}" rel="noopener" target="_blank">{t[support]}</a></div>
+</nav>
+<nav class="rail" aria-label="{t[rail]}">{rail}</nav>
+<div class="cursor" aria-hidden="true"><span>{t[open]}</span></div>
+
+<main>
+  <section class="hero" id="start"><div class="stick">
+    <div class="horizon"><p class="wordmark" aria-hidden="true" dir="ltr">YAM PROJECTS</p></div>
+    <div class="hero-copy">
+      <h1>{headline}</h1>
+      <div class="hero-side"><p>{lead}</p><a class="button" href="#{first}"><span>{t[projects]}</span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div>
+    </div>
+    <p class="under"><span>{counted}</span><span>{under}</span></p>
+  </div></section>
+
+{worlds}
+
+  <section class="about" id="about">
+    <h2 class="light-up">{about}</h2>
+    <div class="values">{values}</div>
+  </section>
+
+  <footer class="end"><div class="stick">
+    <div class="end-copy"><h2>{ending}</h2><a class="button" href="{donate}" rel="noopener" target="_blank"><span>{t[support]}</span>{arrow}</a></div>
+    <p class="wordmark" dir="ltr">YAM PROJECTS</p>
+  </div></footer>
+</main>
+<script src="{base}site.js?{stamp}" defer></script>
+</body>
+</html>
