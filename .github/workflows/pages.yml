@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: The pages have to be there
@@ -38,5 +38,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - id: deployment
+      # GitHub does not always list the package at once: wait a moment, and try twice.
+      - run: sleep 15
+      - id: first
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.first.outcome == 'failure'
+        run: sleep 45
+      - id: second
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v4
