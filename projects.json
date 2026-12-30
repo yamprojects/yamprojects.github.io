@@ -57,8 +57,8 @@
     { "id": "fusion-il", "app": ["Windows", "GameApplication"], "accent": "#8be36a", "status": "released", "screen": "wide", "shots": ["shot-fusion-1"], "world": "world-fusion-il", "focus": 0.36,
       "he": { "name": "Fusion IL", "kind": "שרת משחק אונליין", "text": "שרת קהילתי ישראלי ל-FusionFall, משחק הרשת שנסגר ב-2013. נרשמים, מורידים ונכנסים לשחק.", "url": "https://fusionil.com/" },
       "en": { "name": "Fusion IL", "kind": "Online game server", "text": "An Israeli community server for FusionFall, the online game that closed in 2013. Sign up, download and play.", "url": "https://fusionil.com/en/" } },
-    { "id": "mixify", "app": ["Windows", "MultimediaApplication"], "accent": "#6fd6cb", "status": "released", "screen": "wide", "shots": ["shot-mixify-1", "shot-mixify-2"], "world": "world-mixify", "focus": 0.36,
-      "he": { "name": "Mixify", "kind": "תוכנת מוזיקה לווינדוס", "text": "מביאה את הפלייליסטים מ-Spotify ומ-YouTube ואת הלהיטים של Apple Music לחלון אחד, בעברית.", "url": "https://mixify-app.pages.dev/" },
-      "en": { "name": "Mixify", "kind": "Windows music app", "text": "Brings your Spotify and YouTube playlists and Apple Music's hits into one window." } }
+    { "id": "mixify", "app": ["Windows, macOS, Linux", "MultimediaApplication"], "accent": "#6fd6cb", "status": "released", "screen": "wide", "shots": ["shot-mixify-1", "shot-mixify-2"], "world": "world-mixify", "focus": 0.36,
+      "he": { "name": "Mixify", "kind": "תוכנת מוזיקה לווינדוס, למק וללינוקס", "text": "מביאה את הפלייליסטים מ-Spotify ומ-YouTube ואת הלהיטים של Apple Music לחלון אחד, בעברית.", "url": "https://mixify-app.pages.dev/" },
+      "en": { "name": "Mixify", "kind": "Music app for Windows, Mac and Linux", "text": "Brings your Spotify and YouTube playlists and Apple Music's hits into one window.", "url": "https://mixify-app.pages.dev/en/" } }
   ]
 }
