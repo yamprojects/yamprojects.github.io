@@ -3,7 +3,7 @@
     "name": "ים",
     "eyebrow": "תיק עבודות",
     "title": "הפרויקטים של ים",
-    "lead": "אפליקציה לאנדרואיד, שתי תוכנות לווינדוס, שרת משחק, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט אתר משלו.",
+    "lead": "אפליקציה לאנדרואיד, שלוש תוכנות לווינדוס, שרת משחק, אתר לשיחה עם דמות בתלת-ממד ותרגומי משחקים לעברית. לכל פרויקט אתר משלו.",
     "site_url": "https://yamprojects.github.io/",
     "donate": { "url": "https://ko-fi.com/yamt2000", "label": "תמיכה בפרויקטים", "en": { "label": "Support my projects" } },
     "ads": { "client": "", "slots": { "between": "", "footer": "" } },
@@ -39,7 +39,7 @@
       },
       "eyebrow": "My work",
       "title": "Yam's Projects",
-      "lead": "An Android app, two Windows apps, a game server, a 3D character chat website and Hebrew game translations. Each project has its own website."
+      "lead": "An Android app, three Windows apps, a game server, a 3D character chat website and Hebrew game translations. Each project has its own website."
     }
   },
 
@@ -347,6 +347,56 @@
           { "label": "Game website & download", "url": "https://fusionil.com/en/" }
         ]
       }
+    },
+
+    {
+      "slug": "mixify",
+      "started": "2026-12-30",
+      "name": "Mixify",
+      "kicker": "תוכנת מוזיקה לווינדוס",
+      "category": "apps",
+      "status": "released",
+      "version": "0.3.1",
+      "version_source": { "url": "https://mixify-app.pages.dev/update.json", "key": "version" },
+      "schema": { "type": "SoftwareApplication", "operatingSystem": "Windows", "category": "MultimediaApplication" },
+      "summary": "תוכנה לווינדוס שמביאה את הפלייליסטים מ-Spotify ומ-YouTube ואת הלהיטים של Apple Music לחלון אחד, בעברית.",
+      "highlights": [
+        "לכל שיר, גם מרשימה של Spotify, התוכנה מוצאת סרטון ב-YouTube ומנגנת אותו בתוך החלון",
+        "DJ שבוחר שירים לפי הסגנון של פלייליסט קיים, ולומד ממה ששומעים ומדלגים",
+        "מילות השיר, רשימת התור ועמוד עם שירים חדשים מהאמנים שלכם",
+        "ממשיכה לנגן גם אחרי שסוגרים את החלון, ומתעדכנת לבד",
+        "הרשימות והחיבורים נשמרים רק במחשב. לחיבור צריך מפתחות משלכם מ-Spotify ומ-Google",
+        "פרויקט עצמאי שלא קשור לשירותים האלה. העיצוב מבוסס על הקוד הפתוח של Mystify"
+      ],
+      "icon": "mixify-icon.png",
+      "device": {
+        "type": "window",
+        "screens": ["mixify.webp", "mixify-dj.webp"],
+        "alt": "המסך הראשי של Mixify בעברית: הספרייה בצד ימין, השיר שמתנגן, סרטון קטן בפינה והצעות, ומאחוריו השיחה עם ה-DJ. השירים והעטיפות הם לדוגמה"
+      },
+      "accent": "#0f8f86",
+      "accent2": "#7a5cff",
+      "links": [
+        { "label": "לאתר ולהורדה", "url": "https://mixify-app.pages.dev/" }
+      ],
+      "en": {
+        "kicker": "Music app for Windows",
+        "summary": "A Windows app, in Hebrew, that brings your Spotify and YouTube playlists and the Apple Music charts into one window.",
+        "highlights": [
+          "For every song, including those from Spotify playlists, it finds a YouTube video and plays it inside the window",
+          "A DJ that picks songs in the style of a playlist you already have, and learns from what you play and skip",
+          "Song lyrics, a queue and a page with new releases from your artists",
+          "Keeps playing after you close the window, and updates itself",
+          "Your playlists and sign-ins stay on your PC. Connecting takes your own Spotify and Google keys",
+          "An independent project, not affiliated with these services. The design is based on the open-source Mystify"
+        ],
+        "device": {
+          "alt": "Mixify's home screen in Hebrew: the library on the right, the current song, a small video in the corner and suggestions, with the DJ chat behind it. The songs and covers are samples"
+        },
+        "links": [
+          { "label": "Website & download (Hebrew)", "url": "https://mixify-app.pages.dev/", "hreflang": "he" }
+        ]
+      }
     }
   ],
 
@@ -358,7 +408,7 @@
       "categories_nav": "קטגוריות",
       "lang_switch": "English",
       "lang_short": "EN",
-      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia, Fusion IL ותרגומי משחקים לעברית",
+      "og_alt": "הפרויקטים של ים: הנחתי, Steam Switcher, Bastion, Emberia, Fusion IL, Mixify ותרגומי משחקים לעברית",
       "cta": "לפרויקטים",
       "stat_projects": "פרויקטים",
       "stat_released": "שוחררו לציבור",
@@ -388,7 +438,7 @@
       "categories_nav": "Categories",
       "lang_switch": "עברית",
       "lang_short": "עב",
-      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia, Fusion IL and Hebrew game translations",
+      "og_alt": "Yam's Projects: Hinachti, Steam Switcher, Bastion, Emberia, Fusion IL, Mixify and Hebrew game translations",
       "cta": "See the projects",
       "stat_projects": "Projects",
       "stat_released": "Released",

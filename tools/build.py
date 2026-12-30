@@ -1139,7 +1139,7 @@ def csp_meta(owner, client=""):
     import base64, hashlib
     digest = base64.b64encode(hashlib.sha256(INLINE_JS.encode()).digest()).decode()
     script = f"'self' 'sha256-{digest}'"
-    connect = "'self' https://hinachti.github.io https://steam-switcher.gitlab.io"
+    connect = "'self' https://hinachti.github.io https://steam-switcher.gitlab.io https://mixify-app.pages.dev"
     if (owner.get("analytics") or {}).get("goatcounter", "").strip():
         script += " https://gc.zgo.at"
         connect += " https://*.goatcounter.com"
