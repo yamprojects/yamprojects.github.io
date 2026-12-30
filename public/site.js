@@ -91,8 +91,13 @@ void main(){
   c+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.022;
   o=vec4(c*uLight,1.);
 }`;
-const canvas = $('#gl'), gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-let U = {}, pictures = {};
+const stamp = new URL(document.currentScript.src).search; let canvas = $('#gl'), gl = null;
+const letGo = () => { try { return !!sessionStorage.getItem('plain'); } catch { return true; } };
+/* a screen with more light in it than white gets the film with its real highlights; every other one the usual way */
+const bright = matchMedia('(dynamic-range:high)').matches && !calm && !!navigator.gpu && !letGo();
+const plain = () => canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+if (!bright) gl = plain();
+let U = {}, pictures = {}, hdr = null;
 function program() {
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
   const p = gl.createProgram();
@@ -103,6 +108,7 @@ function program() {
   gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
 }
 function texture(source, w, h, mips, keep) {
+  if (hdr) return hdr.texture(source, w, h, mips);
   const t = keep || { id: gl.createTexture() };
   t.w = w; t.h = h; gl.bindTexture(gl.TEXTURE_2D, t.id);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
@@ -126,7 +132,7 @@ const coming = new Set();
 function stock(at) {
   WORLDS.forEach((w, i) => {
     const away = Math.abs(i - at), have = pictures[w.id];
-    if (away > 4 && have) { gl.deleteTexture(have.id); delete pictures[w.id]; }
+    if (away > 4 && have) { if (hdr) have.id.destroy(); else gl.deleteTexture(have.id); delete pictures[w.id]; }
     if (away > 2 || have || coming.has(w.id)) return;
     if (!w.src) { const c = painted(w.accent); pictures[w.id] = texture(c, c.width, c.height, true); return; }
     coming.add(w.id);
@@ -141,18 +147,18 @@ const film = document.createElement('video');
 Object.assign(film, { muted: true, playsInline: true, preload: 'auto' });
 let filmReady = false, wanted = 0, filmTexture = null;
 async function loadFilm() {
-  const small = Math.min(innerWidth, innerHeight) < 700;
+  const small = Math.min(innerWidth, innerHeight) < 700, large = !small && canvas.width > 1700;
   const poster = await loadPicture(base + 'film-poster.webp');
   filmTexture = texture(poster, poster.width, poster.height, false);
   if (calm) return;
-  const blob = await (await fetch(base + (small ? 'film-small.mp4' : 'film.mp4'))).blob();
+  const blob = await (await fetch(base + (hdr ? (small ? 'film-hdr-small.mp4' : 'film-hdr.mp4') : small ? 'film-small.mp4' : large ? 'film-large.mp4' : 'film.mp4'))).blob();
   film.src = URL.createObjectURL(blob);
   await new Promise((ok, no) => { film.onloadeddata = ok; film.onerror = no; });
   film.onseeked = () => { paintFilm(); seek(); };
   filmReady = true; film.currentTime = .001;
   addEventListener('touchstart', () => film.play().then(() => film.pause()).catch(() => {}), { once: true, passive: true });
 }
-function paintFilm() { texture(film, film.videoWidth, film.videoHeight, false, filmTexture); }
+function paintFilm() { if (hdr) { hdr.film(film); return; } texture(film, film.videoWidth, film.videoHeight, false, filmTexture); }
 function seek() { if (filmReady && !film.seeking && Math.abs(film.currentTime - wanted) > .02) film.currentTime = wanted; }
 
 /* ---------- water drops under the pointer ---------- */
@@ -185,11 +191,11 @@ const heroMark = $$('.hero .wordmark b'), heroCopy = $('.hero-copy'), under = $$
 let vh = innerHeight, tops = [], smooth = scrollY, light = 0, started = 0;
 function measure() {
   vh = innerHeight; parts.forEach(p => { p.top = p.el.getBoundingClientRect().top + scrollY; p.h = p.el.offsetHeight; });
-  const k = Math.min(devicePixelRatio || 1, 1.5), box = canvas.getBoundingClientRect(), max = 2300;
+  const k = Math.min(devicePixelRatio || 1, 1.5), box = canvas.getBoundingClientRect(), max = 2560;
   const w = Math.min(max, Math.round(box.width * k)); canvas.width = w; canvas.height = Math.round(w * box.height / box.width);
   // where the film's horizon lies on this screen: the name sinks behind it
   $('.horizon').style.height = `${50 + 7.6 * Math.max(1, innerWidth / vh / (16 / 9))}%`;
-  if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  if (gl && !hdr) gl.viewport(0, 0, canvas.width, canvas.height);
 }
 const gone = p => clamp((scrollY - (p.top + p.h - vh)) / vh); // how far a part has already left the screen
 const part = p => clamp((smooth - p.top) / Math.max(1, p.h - vh));
@@ -234,33 +240,50 @@ function frame(ms) {
   const length = (film.duration || 12) - .08;
   wanted = y < hero.top + hero.h ? h * length : (1 - (y + vh > end.top ? part(end) : 0)) * length; seek();
 
-  if (!gl || !filmTexture) return;
+  if (!(gl || hdr) || !filmTexture) return;
   let a = parts.findIndex(p => smooth < p.top + p.h - 1); if (a < 0) a = parts.length - 1;
   const A = parts[a], B = parts[a + 1] || A, line = (A.top + A.h - smooth) / vh;
   const la = look(A), lb = look(B);
   light = clamp((ms - started) / 1400);
-  const bind = (unit, l) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (l.t || filmTexture).id); };
-  bind(0, la); bind(1, lb);
-  const size = (u, l) => { const t = l.t || filmTexture; gl.uniform4f(u, t.w, t.h, l.f, l.z); };
-  size(U.uSizeA, la); size(U.uSizeB, lb);
-  const tall = canvas.width / canvas.height < .8 ? .58 : 1;
-  gl.uniform1f(U.uTallA, A.film ? 1 : tall); gl.uniform1f(U.uTallB, B.film ? 1 : tall);
-  gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uLine, A.film && B.film ? 2 : line); gl.uniform1f(U.uTime, calm ? 0 : time % 600);
-  gl.uniform1f(U.uSoftA, la.soft); gl.uniform1f(U.uSoftB, lb.soft);
-  const dimA = A.film && B.film ? la.dim + (lb.dim - la.dim) * clamp(1 - line) : la.dim;
-  gl.uniform1f(U.uDimA, la.t ? dimA : 0); gl.uniform1f(U.uDimB, lb.t ? lb.dim : 0); gl.uniform1f(U.uLight, light * light * (3 - 2 * light));
-  gl.uniform2f(U.uPan, mx, my);
-  gl.uniform4fv(U.uDrop, drops.flatMap(d => [d.x, d.y, time - d.born, d.force]));
+  const tall = canvas.width / canvas.height < .8 ? .58 : 1, dimA = A.film && B.film ? la.dim + (lb.dim - la.dim) * clamp(1 - line) : la.dim;
+  const now = {
+    line: A.film && B.film ? 2 : line, time: calm ? 0 : time % 600, light: light * light * (3 - 2 * light), pan: [mx, my],
+    tall: [A.film ? 1 : tall, B.film ? 1 : tall], soft: [la.soft, lb.soft], dim: [la.t ? dimA : 0, lb.t ? lb.dim : 0],
+    size: [la, lb].map(l => { const t = l.t || filmTexture; return [t.w, t.h, l.f, l.z]; }), drops: drops.flatMap(d => [d.x, d.y, time - d.born, d.force]),
+  };
+  if (hdr) return hdr.draw(now, la.t || filmTexture, lb.t || filmTexture);
+  [la, lb].forEach((l, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, (l.t || filmTexture).id); });
+  gl.uniform4f(U.uSizeA, ...now.size[0]); gl.uniform4f(U.uSizeB, ...now.size[1]);
+  gl.uniform1f(U.uTallA, now.tall[0]); gl.uniform1f(U.uTallB, now.tall[1]);
+  gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uLine, now.line); gl.uniform1f(U.uTime, now.time);
+  gl.uniform1f(U.uSoftA, now.soft[0]); gl.uniform1f(U.uSoftB, now.soft[1]);
+  gl.uniform1f(U.uDimA, now.dim[0]); gl.uniform1f(U.uDimB, now.dim[1]); gl.uniform1f(U.uLight, now.light);
+  gl.uniform2f(U.uPan, mx, my); gl.uniform4fv(U.uDrop, now.drops);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 measure(); addEventListener('resize', measure); new ResizeObserver(measure).observe($('main'));
-if (gl) {
-  program();
-  loadFilm().catch(e => console.warn('film', e)).then(() => { });
+function begin() {
+  if (gl) program();
+  loadFilm().catch(e => console.warn('film', e));
   let at = null;
   setInterval(() => { const i = parts.findIndex(p => scrollY < p.top + p.h - vh * .5), now = (i < 0 ? parts.length : i) - 1; if (now !== at || coming.size) stock(at = now); }, 200);
-} else {
+}
+function without() {
   document.documentElement.classList.add('no-gl');
   WORLDS.forEach(w => { $('.stick', w.el).style.backgroundImage = `url(${w.src || painted(w.accent).toDataURL('image/jpeg', .8)})`; });
 }
-started = performance.now(); requestAnimationFrame(frame);
+(async () => {
+  if (bright) {
+    try {
+      hdr = await (await import(`./hdr.js${stamp}`)).start(canvas);
+      // the graphics card let go: once more from the start, this time the usual way
+      hdr.lost.then(() => { try { sessionStorage.setItem('plain', 1); location.reload(); } catch {} });
+    } catch {
+      // a canvas is given only once: the usual way takes a fresh one
+      const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); canvas = fresh; hdr = null; gl = plain(); measure();
+    }
+  }
+  if (gl || hdr) begin(); else without();
+  started = performance.now();
+})();
+requestAnimationFrame(frame);
