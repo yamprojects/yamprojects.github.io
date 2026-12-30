@@ -59,12 +59,26 @@ uniform float uTallA,uTallB; // on a tall screen a wide picture takes only the u
 uniform float uLine,uTime,uSoftA,uSoftB,uDimA,uDimB,uLight; uniform vec2 uPan; uniform vec4 uDrop[10];
 out vec4 o;
 vec2 cover(vec2 uv,vec4 s,float tall){ uv.y/=tall; float r=(uRes.x/(uRes.y*tall))/(s.x/s.y); vec2 k=r>1.?vec2(1.,1./r):vec2(r,1.); vec2 f=vec2(s.z,.5); vec2 c=clamp(f,k*.5,1.-k*.5); return (uv-.5)*k/s.w+c+uPan*.012; }
+// four soft reads in place of one: the picture stays sharp where it is a little larger than its file
+vec3 sharp(sampler2D t,vec2 uv){
+  vec2 z=vec2(textureSize(t,0)); if(max(length(dFdx(uv)*z),length(dFdy(uv)*z))>1.05) return texture(t,uv).rgb;
+  vec2 p=uv*z-.5,f=fract(p),i=p-f+.5; vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),m=w1+w2;
+  vec2 a=(i-1.)/z,c=(i+w2/m)/z,d=(i+2.)/z;
+  vec3 s=textureLod(t,c,0.).rgb*m.x*m.y+textureLod(t,vec2(c.x,a.y),0.).rgb*m.x*w0.y+textureLod(t,vec2(a.x,c.y),0.).rgb*w0.x*m.y+textureLod(t,vec2(d.x,c.y),0.).rgb*w3.x*m.y+textureLod(t,vec2(c.x,d.y),0.).rgb*m.x*w3.y;
+  return max(s/(m.x*m.y+m.x*(w0.y+w3.y)+m.y*(w0.x+w3.x)),0.); }
+float hash(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+// dark water and night have steps in them that a file cannot keep apart: even them out
+vec3 even(sampler2D t,vec2 uv,vec3 c){
+  float q=hash(gl_FragCoord.xy)*6.2832; vec2 p=vec2(cos(q),sin(q))/uRes; vec3 s=vec3(0.),far=vec3(0.);
+  for(int i=1;i<3;i++){ vec2 a=p*float(i)*7.,b=vec2(-a.y*uRes.y/uRes.x,a.x*uRes.x/uRes.y);
+    vec3 e=textureLod(t,uv+a,0.).rgb,f=textureLod(t,uv-a,0.).rgb,g=textureLod(t,uv+b,0.).rgb,h=textureLod(t,uv-b,0.).rgb;
+    s+=e+f+g+h; far=max(far,max(max(abs(e-c),abs(f-c)),max(abs(g-c),abs(h-c)))); }
+  return mix(s/8.,c,smoothstep(.006,.014,max(far.r,max(far.g,far.b)))); }
 vec3 pick(sampler2D t,vec2 uv,float b){
-  if(b<.05) return texture(t,uv).rgb;
+  if(b<.05) return even(t,uv,sharp(t,uv));
   vec2 p=b*3.2/uRes; vec3 c=textureLod(t,uv,b).rgb*2.;
   c+=textureLod(t,uv+p*vec2(1.,.6),b).rgb+textureLod(t,uv+p*vec2(-.6,1.),b).rgb+textureLod(t,uv+p*vec2(-1.,-.6),b).rgb+textureLod(t,uv+p*vec2(.6,-1.),b).rgb; return c/6.; }
 vec3 fade(vec3 c,float y,float tall){ return tall>.99?c:mix(c,vec3(.02,.031,.043),smoothstep(.62,1.,y/tall)); }
-float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes; uv.y=1.-uv.y; vec2 asp=vec2(uRes.x/uRes.y,1.);
   vec2 off=vec2(0.); float shine=0.;
@@ -88,8 +102,8 @@ void main(){
   c+=vec3(.86,.94,.95)*(exp(-abs(s)*560.)*.62+exp(-abs(s)*90.)*.07)*live;
   c+=shine;
   c*=1.-.30*dot((uv-.5)*vec2(1.1,1.),(uv-.5)*vec2(1.1,1.))*2.;
-  c+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.022;
-  o=vec4(c*uLight,1.);
+  // less than one step of the screen: no grain to see, and no bands
+  o=vec4(c*uLight+(hash(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 const stamp = new URL(document.currentScript.src).search; let canvas = $('#gl'), gl = null;
 const letGo = () => { try { return !!sessionStorage.getItem('plain'); } catch { return true; } };
@@ -136,7 +150,7 @@ function stock(at) {
     if (away > 2 || have || coming.has(w.id)) return;
     if (!w.src) { const c = painted(w.accent); pictures[w.id] = texture(c, c.width, c.height, true); return; }
     coming.add(w.id);
-    loadPicture(w.src).then(im => im.decode().then(() => { pictures[w.id] = texture(im, im.width, im.height, true); }))
+    (canvas.width > 1700 ? loadPicture(w.src.replace('.webp', '-wide.webp')).catch(() => loadPicture(w.src)) : loadPicture(w.src)).then(im => im.decode().then(() => { pictures[w.id] = texture(im, im.width, im.height, true); }))
       .catch(() => { w.src = ''; }).finally(() => coming.delete(w.id));
   });
 }

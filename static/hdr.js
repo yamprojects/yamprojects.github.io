@@ -15,13 +15,22 @@ struct N{ size:array<vec4f,2>, drop:array<vec4f,10>, res:vec2f, pan:vec2f, tall:
 @group(0) @binding(2) var A:texture_2d<f32>; @group(0) @binding(3) var B:texture_2d<f32>;
 fn cover(at:vec2f,z:vec4f,tall:f32)->vec2f{ var uv=at; uv.y/=tall; let r=(n.res.x/(n.res.y*tall))/(z.x/z.y); var k=vec2f(r,1.); if(r>1.){ k=vec2f(1.,1./r); }
   let c=clamp(vec2f(z.z,.5),k*.5,1.-k*.5); return (uv-.5)*k/z.w+c+n.pan*.012; }
-fn pick(t:texture_2d<f32>,uv:vec2f,b:f32)->vec3f{
+fn sharp(t:texture_2d<f32>,uv:vec2f)->vec3f{ let z=vec2f(textureDimensions(t)); let p=uv*z-.5; let f=fract(p); let i=p-f+.5;
+  let w0=f*(-.5+f*(1.-.5*f)); let w1=1.+f*f*(-2.5+1.5*f); let w2=f*(.5+f*(2.-1.5*f)); let w3=f*f*(-.5+.5*f); let m=w1+w2; let a=(i-1.)/z; let c=(i+w2/m)/z; let d=(i+2.)/z;
+  let r=textureSampleLevel(t,s,c,0.).rgb*m.x*m.y+textureSampleLevel(t,s,vec2f(c.x,a.y),0.).rgb*m.x*w0.y+textureSampleLevel(t,s,vec2f(a.x,c.y),0.).rgb*w0.x*m.y+textureSampleLevel(t,s,vec2f(d.x,c.y),0.).rgb*w3.x*m.y+textureSampleLevel(t,s,vec2f(c.x,d.y),0.).rgb*m.x*w3.y;
+  return max(r/(m.x*m.y+m.x*(w0.y+w3.y)+m.y*(w0.x+w3.x)),vec3f(0.)); }
+fn hash(p:vec2f)->f32{ return fract(52.9829189*fract(dot(p,vec2f(.06711056,.00583715)))); }
+fn even(t:texture_2d<f32>,uv:vec2f,c:vec3f,at:vec2f)->vec3f{ let q=hash(at)*6.2832; let p=vec2f(cos(q),sin(q))/n.res; var m=vec3f(0.); var far=vec3f(0.);
+  for(var i=1;i<3;i++){ let a=p*f32(i)*7.; let b=vec2f(-a.y*n.res.y/n.res.x,a.x*n.res.x/n.res.y);
+    let e=textureSampleLevel(t,s,uv+a,0.).rgb; let f=textureSampleLevel(t,s,uv-a,0.).rgb; let g=textureSampleLevel(t,s,uv+b,0.).rgb; let h=textureSampleLevel(t,s,uv-b,0.).rgb;
+    m+=e+f+g+h; far=max(far,max(max(abs(e-c),abs(f-c)),max(abs(g-c),abs(h-c)))); }
+  return mix(m/8.,c,smoothstep(.006,.014,max(far.r,max(far.g,far.b)))); }
+fn pick(t:texture_2d<f32>,uv:vec2f,b:f32,at:vec2f)->vec3f{
   let d=vec2f(textureDimensions(t)); let lod=max(0.,log2(max(length(dpdx(uv)*d),length(dpdy(uv)*d))));
-  if(b<.05){ return textureSampleLevel(t,s,uv,lod).rgb; }
+  if(b<.05){ if(lod>.07){ return even(t,uv,textureSampleLevel(t,s,uv,lod).rgb,at); } return even(t,uv,sharp(t,uv),at); }
   let p=b*3.2/n.res; var c=textureSampleLevel(t,s,uv,b).rgb*2.;
   c+=textureSampleLevel(t,s,uv+p*vec2f(1.,.6),b).rgb+textureSampleLevel(t,s,uv+p*vec2f(-.6,1.),b).rgb+textureSampleLevel(t,s,uv+p*vec2f(-1.,-.6),b).rgb+textureSampleLevel(t,s,uv+p*vec2f(.6,-1.),b).rgb; return c/6.; }
 fn fade(c:vec3f,y:f32,tall:f32)->vec3f{ if(tall>.99){ return c; } return mix(c,vec3f(.02,.031,.043),smoothstep(.62,1.,y/tall)); }
-fn hash(p:vec2f)->f32{ return fract(sin(dot(p,vec2f(12.9898,78.233)))*43758.5453); }
 @fragment fn fs(v:V)->@location(0) vec4f{
   let uv=v.uv; let asp=vec2f(n.res.x/n.res.y,1.); var off=vec2f(0.); var shine=0.;
   for(var i=0;i<10;i++){ let d=n.drop[i]; if(d.w<=0.||d.z>3.){ continue; }
@@ -32,14 +41,13 @@ fn hash(p:vec2f)->f32{ return fract(sin(dot(p,vec2f(12.9898,78.233)))*43758.5453
   let e=uv.y-(n.line+wave)+off.y*2.; let under=max(e,0.);
   let near=exp(-under*9.)*live;
   let bend=vec2f(sin(uv.y*46.-n.time*2.2+uv.x*9.)*.010,-.055*exp(-under*22.)+sin(uv.x*30.+n.time*1.6)*.006)*near;
-  let upper=fade(pick(A,cover(uv+off,n.size[0],n.tall.x),n.soft.x)*n.dim.x,uv.y,n.tall.x)*(1.-.35*exp(min(e,0.)*70.)*live);
-  let lower=fade(pick(B,cover(uv+off+bend,n.size[1],n.tall.y),n.soft.y)*n.dim.y,uv.y,n.tall.y)+vec3f(.55,.66,.68)*(.05*exp(-under*26.))*live;
+  let upper=fade(pick(A,cover(uv+off,n.size[0],n.tall.x),n.soft.x,v.at.xy)*n.dim.x,uv.y,n.tall.x)*(1.-.35*exp(min(e,0.)*70.)*live);
+  let lower=fade(pick(B,cover(uv+off+bend,n.size[1],n.tall.y),n.soft.y,v.at.xy)*n.dim.y,uv.y,n.tall.y)+vec3f(.55,.66,.68)*(.05*exp(-under*26.))*live;
   var c=select(lower,upper,e<0.);
   c+=vec3f(.86,.94,.95)*(exp(-abs(e)*560.)*.62+exp(-abs(e)*90.)*.07)*live;
   c+=shine;
   let m=(uv-.5)*vec2f(1.1,1.); c*=1.-.6*dot(m,m);
-  c+=(hash(v.at.xy+fract(n.time)*61.)-.5)*.022;
-  return vec4f(max(c,vec3f(0.))*n.light,1.);
+  return vec4f(max(c*n.light+(hash(v.at.xy)-.5)/255.,vec3f(0.)),1.);
 }`;
 
 export async function start(canvas) {
